@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Firomsa Ahmed — AI Engineer & Full Stack Developer | SmartSupport AI</title>
-  <meta name="description" content="AI Systems Engineer & Full Stack Developer. Build AI Agents, Voice AI, SaaS platforms, and custom websites for businesses and individuals.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Firomsa Ahmed — Full-Stack &amp; AI Engineer</title>
+  <meta
+    name="description"
+    content="Firomsa Ahmed — Full-Stack & AI Engineer building AI support agents, automation workflows, custom web applications, and SaaS products."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
   <style>
     * {
       margin: 0;
@@ -20,18 +30,22 @@
       --surface: #0a0f1a;
       --card: #0f1622;
       --card-hover: #16202e;
-      --border: rgba(62, 158, 255, 0.08);
-      --border-glow: rgba(62, 158, 255, 0.25);
+      --border: rgba(62, 158, 255, 0.1);
+      --border-glow: rgba(62, 158, 255, 0.28);
       --text: #edf4ff;
       --muted: #8ba3c4;
-      --dim: #3f5575;
+      --dim: #526a8a;
       --accent: #3e9eff;
       --accent2: #2ceaa3;
       --accent3: #b48cff;
       --font-display: 'DM Serif Display', serif;
       --font-sans: 'Syne', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --glow: 0 0 32px rgba(62, 158, 255, 0.2);
+      --glow: 0 0 32px rgba(62, 158, 255, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -39,15 +53,16 @@
       color: var(--text);
       font-family: var(--font-sans);
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(62,158,255,0.05) 0%, transparent 60%),
-                  radial-gradient(circle at 80% 70%, rgba(180,140,255,0.03) 0%, transparent 70%);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(62, 158, 255, 0.06) 0%, transparent 55%),
+        radial-gradient(circle at 82% 72%, rgba(180, 140, 255, 0.04) 0%, transparent 60%);
       pointer-events: none;
       z-index: 0;
     }
@@ -55,26 +70,30 @@
     .container {
       width: min(92%, 1280px);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
       position: relative;
       z-index: 2;
     }
 
+    /* Navigation */
     nav {
       position: fixed;
       top: 0;
       width: 100%;
       z-index: 1000;
       padding: 1rem 0;
-      background: rgba(1, 4, 9, 0.75);
+      background: rgba(1, 4, 9, 0.8);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(62,158,255,0.1);
+      border-bottom: 1px solid var(--border);
     }
+
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
+
     .logo {
       font-family: var(--font-display);
       font-size: 1.5rem;
@@ -84,45 +103,56 @@
       color: transparent;
       text-decoration: none;
     }
+
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2.2rem;
       list-style: none;
     }
+
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--muted);
       text-decoration: none;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: color 0.2s;
     }
+
     .nav-links a:hover {
       color: var(--accent);
     }
+
     .nav-cta {
-      background: rgba(62,158,255,0.08);
+      background: rgba(62, 158, 255, 0.09);
       border: 1px solid var(--border-glow);
-      padding: 0.5rem 1.4rem;
+      padding: 0.5rem 1.25rem;
       border-radius: 40px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--accent);
       text-decoration: none;
       transition: all 0.2s;
+      white-space: nowrap;
     }
+
     .nav-cta:hover {
-      background: rgba(62,158,255,0.15);
+      background: rgba(62, 158, 255, 0.16);
       border-color: var(--accent);
     }
+
     .hamburger {
       display: none;
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
     }
+
     .hamburger span {
       width: 24px;
       height: 2px;
@@ -130,816 +160,1112 @@
       border-radius: 2px;
       transition: 0.3s;
     }
+
     .mobile-menu {
       display: none;
       position: fixed;
-      top: 70px;
+      top: 68px;
       left: 0;
       width: 100%;
       background: rgba(10, 15, 26, 0.98);
       backdrop-filter: blur(24px);
-      padding: 2rem;
+      padding: 1.75rem 2rem;
       border-bottom: 1px solid var(--border);
       z-index: 999;
     }
+
     .mobile-menu.open {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
+
     .mobile-menu a {
       color: var(--text);
       text-decoration: none;
       font-weight: 500;
     }
 
+    /* Hero */
     .hero {
-      min-height: 100vh;
+      min-height: 92vh;
       display: flex;
       align-items: center;
-      padding-top: 100px;
-      position: relative;
+      padding-top: 96px;
+      padding-bottom: 40px;
     }
+
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      background: rgba(62,158,255,0.08);
-      border: 1px solid rgba(62,158,255,0.2);
-      padding: 0.3rem 1.2rem;
+      gap: 0.55rem;
+      background: rgba(62, 158, 255, 0.08);
+      border: 1px solid rgba(62, 158, 255, 0.22);
+      padding: 0.35rem 1.15rem;
       border-radius: 40px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--accent2);
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
     }
+
     .hero-sub {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--accent);
-      letter-spacing: 0.2em;
-      margin-bottom: 1rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.9rem;
     }
+
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      line-height: 1.05;
-      margin-bottom: 1.2rem;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.06;
+      margin-bottom: 1.25rem;
     }
+
     .gradient-text {
-      background: linear-gradient(135deg, #fff, var(--accent), var(--accent2));
+      background: linear-gradient(135deg, #ffffff, var(--accent), var(--accent2));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
+
     .hero-description {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--muted);
       max-width: 680px;
       margin-bottom: 2rem;
     }
+
     .hero-cta {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 2rem;
     }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.85rem 2rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 40px;
       background: linear-gradient(105deg, var(--accent), #1a5cff);
-      color: white;
+      color: #ffffff;
       font-weight: 700;
       text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(62,158,255,0.3);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(62, 158, 255, 0.28);
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      gap: 0.8rem;
     }
+
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.85rem 2rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 40px;
-      background: rgba(255,255,255,0.02);
+      background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border-glow);
       color: var(--text);
       text-decoration: none;
       font-weight: 600;
       transition: 0.2s;
     }
+
     .btn-ghost:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(62,158,255,0.05);
+      background: rgba(62, 158, 255, 0.06);
     }
 
+    /* Sections */
     section {
-      padding: 100px 0;
+      padding: 90px 0;
     }
+
     .section-tag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--accent2);
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       display: inline-block;
     }
+
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.2;
-      margin-bottom: 1rem;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
     }
+
     .section-title em {
       color: var(--accent);
       font-style: italic;
     }
 
+    .section-desc {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* Projects Grid */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 28px;
-      margin-top: 3rem;
+      gap: 24px;
+      margin-top: 2.5rem;
     }
+
     .project-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 32px;
+      border-radius: 28px;
       overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      text-decoration: none;
-      display: block;
+      transition: all 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
     .project-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--border-glow);
       background: var(--card-hover);
       box-shadow: var(--glow);
     }
+
     .project-card.featured {
       grid-column: span 7;
     }
+
     .project-card.secondary {
       grid-column: span 5;
     }
+
     .project-card.full-secondary {
       grid-column: span 6;
     }
+
     .project-visual {
-      height: 260px;
-      background: #03070f;
+      min-height: 220px;
+      padding: 1.5rem;
+      background: #040914;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      border-bottom: 1px solid var(--border);
     }
+
     .dashboard-mock {
-      width: 90%;
-      background: rgba(15, 22, 34, 0.9);
-      border-radius: 20px;
-      padding: 1rem;
-      border: 1px solid rgba(62,158,255,0.2);
-      backdrop-filter: blur(4px);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(15, 22, 34, 0.95);
+      border-radius: 18px;
+      padding: 1.1rem;
+      border: 1px solid rgba(62, 158, 255, 0.22);
     }
+
     .stats-row {
       display: flex;
-      gap: 1rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
-      margin: 0.8rem 0;
+      margin: 0.75rem 0;
     }
+
     .stat-pill {
-      background: rgba(62,158,255,0.08);
-      border-radius: 30px;
-      padding: 0.3rem 0.8rem;
+      background: rgba(62, 158, 255, 0.09);
+      border: 1px solid rgba(62, 158, 255, 0.16);
+      border-radius: 24px;
+      padding: 0.3rem 0.75rem;
       font-size: 0.7rem;
       font-family: var(--font-mono);
+      color: var(--text);
+      display: inline-block;
     }
+
     .code-snip {
       background: #010409;
-      border-radius: 12px;
-      padding: 0.6rem;
-      font-family: monospace;
-      font-size: 0.65rem;
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       color: var(--accent2);
+      overflow-x: auto;
     }
+
     .project-info {
       padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
     .project-tags {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
+
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
-      background: rgba(62,158,255,0.08);
-      border: 1px solid rgba(62,158,255,0.15);
-      padding: 0.2rem 0.7rem;
+      font-size: 0.65rem;
+      background: rgba(62, 158, 255, 0.09);
+      border: 1px solid rgba(62, 158, 255, 0.18);
+      padding: 0.22rem 0.65rem;
       border-radius: 20px;
       color: var(--accent);
     }
+
     .project-name {
       font-family: var(--font-display);
-      font-size: 1.6rem;
-      margin-bottom: 0.5rem;
-    }
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
     }
 
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Assistant Section */
     .assistant-section {
       background: var(--surface);
     }
+
     .assistant-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 44px;
+      align-items: start;
     }
+
     .chat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 32px;
+      border-radius: 28px;
       overflow: hidden;
-      transition: box-shadow 0.2s;
     }
-    .chat-card:hover {
-      box-shadow: var(--glow);
-    }
+
     .chat-header {
-      padding: 1rem 1.5rem;
-      background: rgba(62,158,255,0.04);
+      padding: 1rem 1.4rem;
+      background: rgba(62, 158, 255, 0.05);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
     }
+
     .chat-avatar {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       background: linear-gradient(145deg, var(--accent), var(--accent3));
-      border-radius: 18px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
     }
+
     .chat-messages {
-      height: 360px;
+      height: 320px;
       overflow-y: auto;
-      padding: 1.2rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.85rem;
     }
+
     .message {
       display: flex;
-      gap: 0.7rem;
-      max-width: 90%;
+      max-width: 88%;
     }
+
     .message.user {
       margin-left: auto;
-      flex-direction: row-reverse;
     }
+
     .msg-bubble {
-      background: rgba(62,158,255,0.08);
-      border: 1px solid rgba(62,158,255,0.1);
-      border-radius: 20px;
-      padding: 0.7rem 1rem;
-      font-size: 0.85rem;
+      background: rgba(62, 158, 255, 0.1);
+      border: 1px solid rgba(62, 158, 255, 0.14);
+      border-radius: 18px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.86rem;
       line-height: 1.5;
     }
+
     .message.user .msg-bubble {
-      background: rgba(180,140,255,0.12);
-      border-color: rgba(180,140,255,0.2);
+      background: rgba(180, 140, 255, 0.15);
+      border-color: rgba(180, 140, 255, 0.25);
     }
+
     .quick-row {
-      padding: 0.5rem 1rem 1rem;
+      padding: 0.4rem 1rem 0.9rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
+
     .quick-chip {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      background: rgba(62,158,255,0.05);
-      border: 1px solid rgba(62,158,255,0.15);
-      border-radius: 30px;
-      padding: 0.3rem 0.9rem;
+      font-size: 0.66rem;
+      background: rgba(62, 158, 255, 0.06);
+      border: 1px solid rgba(62, 158, 255, 0.16);
+      border-radius: 24px;
+      padding: 0.32rem 0.8rem;
       cursor: pointer;
       transition: 0.2s;
       color: var(--muted);
     }
+
     .quick-chip:hover {
-      background: rgba(62,158,255,0.12);
+      background: rgba(62, 158, 255, 0.14);
       color: var(--accent);
     }
+
     .chat-input-area {
       display: flex;
-      gap: 0.8rem;
-      padding: 0.8rem 1rem 1.2rem;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem 1rem;
       border-top: 1px solid var(--border);
     }
+
     .chat-input {
       flex: 1;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 40px;
-      padding: 0.7rem 1rem;
+      border-radius: 30px;
+      padding: 0.65rem 1rem;
       color: var(--text);
       font-family: var(--font-sans);
+      font-size: 0.88rem;
       outline: none;
     }
+
+    .chat-input:focus {
+      border-color: var(--accent);
+    }
+
     .chat-send {
       background: var(--accent);
       border: none;
-      width: 44px;
-      border-radius: 40px;
-      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #ffffff;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .stack-grid, .services-grid {
+    /* Stack & Services */
+    .stack-grid,
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
       margin-top: 2rem;
     }
-    .stack-card, .service-card {
+
+    .stack-card,
+    .service-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.5rem;
-      transition: 0.2s;
+      border-radius: 22px;
+      padding: 1.4rem;
     }
+
+    .stack-card strong {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .stack-card span,
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     .service-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(62,158,255,0.08);
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      background: rgba(62, 158, 255, 0.1);
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
     }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Contact */
     .contact-section {
       background: var(--surface);
     }
+
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 48px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: start;
     }
+
     .contact-links {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      margin-top: 1.5rem;
+      gap: 0.85rem;
+      margin-top: 1.4rem;
     }
+
     .contact-item {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1rem;
+      border-radius: 18px;
+      padding: 0.95rem 1.1rem;
       text-decoration: none;
       transition: 0.2s;
       color: var(--text);
+      font-size: 0.92rem;
     }
+
     .contact-item:hover {
       border-color: var(--accent);
       background: var(--card-hover);
     }
+
     .form-card {
       background: var(--card);
-      border-radius: 28px;
-      padding: 2rem;
+      border-radius: 26px;
+      padding: 1.8rem;
       border: 1px solid var(--border);
     }
-    input, textarea, select {
+
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-card input,
+    .form-card textarea,
+    .form-card select {
       width: 100%;
-      padding: 0.8rem;
+      padding: 0.78rem 0.95rem;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       color: var(--text);
-      margin-top: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-top: 0.85rem;
     }
+
+    .form-card input:focus,
+    .form-card textarea:focus,
+    .form-card select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
     .btn-submit {
       background: linear-gradient(135deg, var(--accent), #1a5cff);
       width: 100%;
       padding: 0.85rem;
       border: none;
-      border-radius: 40px;
-      color: white;
-      font-weight: bold;
+      border-radius: 30px;
+      color: #ffffff;
+      font-weight: 700;
       cursor: pointer;
       margin-top: 1rem;
     }
+
+    #formFeedback {
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+      color: var(--accent2);
+      min-height: 1.2rem;
+    }
+
     footer {
       padding: 2rem 0;
       border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
     }
+
     .float-buttons {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 22px;
+      right: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       z-index: 900;
     }
+
     .float-icon {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(145deg, #26A5E4, #1E7BA6);
-      border-radius: 20px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(145deg, #26a5e4, #1e7ba6);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-size: 1.5rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      transition: 0.2s;
+      color: #ffffff;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       text-decoration: none;
     }
+
     .float-icon.phone {
       background: linear-gradient(145deg, #2ceaa3, #1b9e6b);
     }
+
     .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
+
     @media (max-width: 1024px) {
       .projects-grid .project-card {
         grid-column: span 12 !important;
       }
-      .assistant-grid, .contact-grid {
+      .assistant-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
     }
+
     @media (max-width: 768px) {
-      .nav-links, .nav-cta {
+      .nav-links,
+      .nav-cta {
         display: none;
       }
       .hamburger {
         display: flex;
       }
       section {
-        padding: 70px 0;
+        padding: 68px 0;
       }
     }
   </style>
 </head>
 <body>
-
-<nav>
-  <div class="container nav-inner">
-    <a href="#" class="logo">Firomsa</a>
-    <ul class="nav-links">
-      <li><a href="#projects">Products</a></li>
-      <li><a href="#assistant">AI Assistant</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" class="nav-cta"><i class="fas fa-external-link-alt"></i> SmartSupport AI</a>
-    <div class="hamburger"><span></span><span></span><span></span></div>
-  </div>
-</nav>
-<div class="mobile-menu">
-  <a href="#projects">Products</a><a href="#assistant">AI Assistant</a><a href="#stack">Stack</a>
-  <a href="#services">Services</a><a href="#contact">Contact</a>
-  <a href="https://smart-support-ai-firo.vercel.app/">SmartSupport AI →</a>
-</div>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-badge"><i class="fas fa-bolt"></i> AI Engineer & Full Stack Developer</div>
-    <div class="hero-sub">Build AI Agents · Voice AI · Custom Websites · SaaS</div>
-    <h1><span class="gradient-text">Firomsa Ahmed</span><br>turn ideas into production</h1>
-    <p class="hero-description">I build AI-powered systems, full-stack web applications, and custom websites for businesses, startups, and individuals. From landing pages to complex SaaS platforms — I deliver modern, scalable solutions.</p>
-    <div class="hero-cta">
-      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" class="btn-primary"><i class="fas fa-rocket"></i> Explore SmartSupport AI</a>
-      <a href="#contact" class="btn-ghost"><i class="fas fa-globe"></i> Get a website / app</a>
-    </div>
-  </div>
-</section>
-
-<!-- Projects: now including Full Stack Web Development showcase -->
-<section id="projects">
-  <div class="container">
-    <div class="reveal"><span class="section-tag">// WHAT I BUILD</span><h2 class="section-title">AI products & <em>full-stack</em><br>solutions for real clients</h2></div>
-    <div class="projects-grid reveal">
-      <!-- SmartSupport AI (flagship) -->
-      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" class="project-card featured">
-        <div class="project-visual" style="background: linear-gradient(145deg, #011222, #00152a);">
-          <div class="dashboard-mock">
-            <div style="font-weight:bold; font-size:0.7rem;"><i class="fas fa-robot"></i> SmartSupport Dashboard</div>
-            <div class="stats-row">
-              <span class="stat-pill">📊 TOTAL CHATBOTS: 3</span>
-              <span class="stat-pill">✅ ACTIVE: 3</span>
-              <span class="stat-pill">💬 CONVERSATIONS: 29</span>
-              <span class="stat-pill">📄 DOCS INDEXED: 6</span>
-            </div>
-            <div class="code-snip">&lt;script src="https://smart-support.ai/embed.js"&gt;&lt;/script&gt;</div>
-            <div style="font-size:0.6rem; margin-top:8px; color:var(--accent2);">✨ Train on your docs → embed in seconds</div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-tags"><span class="tag">RAG</span><span class="tag">GPT-4o</span><span class="tag">Next.js</span></div>
-          <div class="project-name">SmartSupport AI</div>
-          <p class="project-desc">Enterprise AI support platform: train custom chatbots on your knowledge base, embed with one line of code. Full dashboard, analytics, no hallucinations.</p>
-          <span class="project-link">Live demo →</span>
-        </div>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Firomsa</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#assistant">Assistant</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        <i class="fas fa-external-link-alt"></i> SmartSupport AI
       </a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
 
-      <!-- NEW: Full Stack Web Development for any person/company -->
-      <div class="project-card secondary">
-        <div class="project-visual" style="background: linear-gradient(145deg, #0a1420, #030a12);">
-          <div style="text-align: center;">
-            <i class="fas fa-code fa-3x" style="color: var(--accent2); margin-bottom: 12px; display: block;"></i>
-            <div class="stat-pill">React / Next.js</div>
-            <div class="stat-pill">Node.js / Python</div>
-            <div class="stat-pill">Tailwind / Supabase</div>
-            <div class="stat-pill" style="margin-top: 8px;">✨ Custom dashboards, e-commerce, portfolios, CRMs</div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#projects">Projects</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#stack">Stack</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer">SmartSupport AI &rarr;</a>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge"><i class="fas fa-bolt"></i> Full-Stack &amp; AI Engineer</div>
+      <div class="hero-sub">AI AGENTS &middot; FULL-STACK WEB &middot; AUTOMATION &middot; SAAS</div>
+      <h1><span class="gradient-text">Firomsa Ahmed</span><br />building practical AI &amp; web products</h1>
+      <p class="hero-description">
+        I am a computer engineering student and full-stack developer building AI-powered support tools,
+        agentic workflows, and responsive web applications for businesses, startups, and teams.
+      </p>
+      <div class="hero-cta">
+        <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <i class="fas fa-rocket"></i> Explore SmartSupport AI
+        </a>
+        <a href="#contact" class="btn-ghost">
+          <i class="fas fa-paper-plane"></i> Start a Project
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">// SELECTED PROJECTS</span>
+        <h2 class="section-title">Products &amp; <em>engineering</em><br />built from scratch</h2>
+      </div>
+
+      <div class="projects-grid reveal">
+        <article class="project-card featured">
+          <div class="project-visual">
+            <div class="dashboard-mock">
+              <div style="font-weight: 700; font-size: 0.78rem; color: var(--accent);">
+                <i class="fas fa-robot"></i> SmartSupport AI Workspace
+              </div>
+              <div class="stats-row">
+                <span class="stat-pill">Knowledge Base RAG</span>
+                <span class="stat-pill">Custom Chatbots</span>
+                <span class="stat-pill">Embeddable Widget</span>
+              </div>
+              <div class="code-snip">&lt;script src="https://smart-support-ai-api-server.vercel.app/widget.js" async&gt;&lt;/script&gt;</div>
+              <div style="font-size: 0.72rem; margin-top: 0.65rem; color: var(--accent2);">
+                Train assistants on documentation and embed into web apps.
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tags">
+                <span class="tag">RAG</span>
+                <span class="tag">LLM</span>
+                <span class="tag">Full-Stack</span>
+              </div>
+              <h3 class="project-name">SmartSupport AI</h3>
+              <p class="project-desc">
+                AI customer support web application enabling businesses to index documents, configure
+                assistants, and deploy chat support on their websites.
+              </p>
+            </div>
+            <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+              Open Live App &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card secondary">
+          <div class="project-visual">
+            <div style="text-align: center;">
+              <i class="fas fa-layer-group fa-3x" style="color: var(--accent2); margin-bottom: 0.8rem; display: block;"></i>
+              <span class="stat-pill">React / Next.js</span>
+              <span class="stat-pill">Python / Node.js</span>
+              <span class="stat-pill">PostgreSQL / Supabase</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tags">
+                <span class="tag">Full-Stack</span>
+                <span class="tag">Web Apps</span>
+                <span class="tag">APIs</span>
+              </div>
+              <h3 class="project-name">Custom Web Applications</h3>
+              <p class="project-desc">
+                Responsive web platforms, dashboards, business sites, and backend APIs designed for
+                clean UX, maintainability, and reliable deployment.
+              </p>
+            </div>
+            <a href="https://github.com/Firomsa51" target="_blank" rel="noopener noreferrer" class="project-link">
+              View GitHub &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card full-secondary">
+          <div class="project-visual">
+            <div style="text-align: center;">
+              <i class="fas fa-diagram-project fa-3x" style="color: var(--accent3); margin-bottom: 0.8rem; display: block;"></i>
+              <span class="stat-pill">Multi-Step Agents</span>
+              <span class="stat-pill">Workflow Automation</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tags">
+                <span class="tag">AI Agents</span>
+                <span class="tag">Python</span>
+              </div>
+              <h3 class="project-name">AI Agentic Freelance Workflow</h3>
+              <p class="project-desc">
+                Agentic automation workflow structured to assist with task decomposition, planning,
+                and repeatable project execution.
+              </p>
+            </div>
+            <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener noreferrer" class="project-link">
+              View Repository &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card full-secondary">
+          <div class="project-visual">
+            <div style="text-align: center;">
+              <i class="fas fa-terminal fa-3x" style="color: var(--accent); margin-bottom: 0.8rem; display: block;"></i>
+              <span class="stat-pill">Python Assistant</span>
+              <span class="stat-pill">Automation Tools</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Automation</span>
+              </div>
+              <h3 class="project-name">AI Secretary &amp; Bot Tools</h3>
+              <p class="project-desc">
+                Practical Python assistants and service bots built to streamline messaging, task
+                organization, and automated workflows.
+              </p>
+            </div>
+            <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener noreferrer" class="project-link">
+              View Repository &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant-section">
+    <div class="container assistant-grid">
+      <div class="reveal">
+        <span class="section-tag">// PROJECT GUIDE</span>
+        <h2 class="section-title">Quick answers about<br />my <em>work &amp; stack</em></h2>
+        <p class="section-desc">
+          Use the interactive guide to explore how I build web applications, AI support workflows,
+          and custom software solutions.
+        </p>
+        <div style="margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--muted); font-size: 0.92rem;">
+          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> Full-stack web apps &amp; business websites</div>
+          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> AI support chatbots &amp; workflow automation</div>
+          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> Open to freelance builds &amp; engineering roles</div>
+        </div>
+      </div>
+
+      <div class="reveal chat-card">
+        <div class="chat-header">
+          <div class="chat-avatar"><i class="fas fa-robot" style="color: #fff;"></i></div>
+          <div>
+            <strong>Firomsa Guide</strong>
+            <div style="font-size: 0.72rem; color: var(--accent2);">Interactive Q&amp;A</div>
           </div>
         </div>
-        <div class="project-info">
-          <div class="project-tags"><span class="tag">Full Stack</span><span class="tag">Web Dev</span><span class="tag">Responsive</span></div>
-          <div class="project-name">Custom Websites & Web Apps</div>
-          <p class="project-desc">Complete websites for businesses, startups, and individuals. Landing pages, company sites, e-commerce, admin dashboards, client portals — fully responsive, modern, and optimized for performance.</p>
-          <a href="#contact" class="project-link">Let's build your site →</a>
-        </div>
-      </div>
 
-      <!-- AI Voice Agent -->
-      <div class="project-card full-secondary">
-        <div class="project-visual">
-          <div style="text-align:center;"><i class="fas fa-microphone-alt fa-3x" style="color:var(--accent3)"></i><div style="margin-top:12px"><div class="stat-pill">🎙️ voice processing</div><div class="stat-pill">real-time AI</div></div></div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message">
+            <div class="msg-bubble">
+              Hi! Ask me about SmartSupport AI, custom web development, my tech stack, or how to get in touch.
+            </div>
+          </div>
         </div>
-        <div class="project-info">
-          <div class="project-tags"><span class="tag">Voice AI</span><span class="tag">Agentic</span></div>
-          <div class="project-name">AI Voice Agent</div>
-          <p class="project-desc">Conversational voice AI for business phone automation, natural language understanding, 24/7 customer calls. Reduces human agent load by 65%.</p>
-          <span class="project-link">Request early access →</span>
-        </div>
-      </div>
 
-      <!-- Telegram bots (automation) also showcases backend dev -->
-      <div class="project-card full-secondary">
-        <div class="project-visual">
-          <i class="fab fa-telegram fa-3x" style="color:#26A5E4"></i>
-          <div style="margin-left:12px;"><span class="stat-pill">15+ bots deployed</span><span class="stat-pill">Payments + AI</span></div>
+        <div class="quick-row" id="quickRow">
+          <span class="quick-chip" data-q="Tell me about SmartSupport AI">SmartSupport AI</span>
+          <span class="quick-chip" data-q="What web development services do you build?">Web Development</span>
+          <span class="quick-chip" data-q="What is your tech stack?">Tech Stack</span>
+          <span class="quick-chip" data-q="How can I contact you?">Contact</span>
         </div>
-        <div class="project-info">
-          <div class="project-tags"><span class="tag">Python</span><span class="tag">Aiogram</span></div>
-          <div class="project-name">Telegram AI Suite</div>
-          <p class="project-desc">Custom Telegram bots with AI integration, payment workflows, and automated community management. Built for creators & businesses.</p>
-          <a href="https://t.me/Fira385508" target="_blank" class="project-link">Contact for demo →</a>
+
+        <div class="chat-input-area">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question..." />
+          <button type="button" class="chat-send" id="chatSend" aria-label="Send message">
+            <i class="fas fa-paper-plane"></i>
+          </button>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">// TECHNICAL STACK</span>
+        <h2 class="section-title">Tools for <em>full-stack</em> &amp; AI</h2>
+      </div>
+      <div class="stack-grid reveal">
+        <div class="stack-card">
+          <strong>Frontend</strong><br />
+          <span>React, Next.js, TypeScript, HTML5, CSS3, Tailwind</span>
+        </div>
+        <div class="stack-card">
+          <strong>Backend &amp; Data</strong><br />
+          <span>Python, Node.js, FastAPI/Express, PostgreSQL, Supabase</span>
+        </div>
+        <div class="stack-card">
+          <strong>AI &amp; Agents</strong><br />
+          <span>LLM APIs, RAG Pipelines, Agentic Workflows, Embeddings</span>
+        </div>
+        <div class="stack-card">
+          <strong>Deployment &amp; Dev</strong><br />
+          <span>Git, GitHub, Vercel, Docker, Linux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background: var(--surface);">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">// WHAT I OFFER</span>
+        <h2 class="section-title">Solutions for <em>teams &amp; clients</em></h2>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h3>Full-Stack Web Apps</h3>
+          <p>Custom websites, dashboards, and web applications built for clarity, speed, and responsiveness.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h3>AI Support &amp; RAG</h3>
+          <p>Knowledge-grounded assistants trained on documentation to answer recurring questions accurately.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-robot"></i></div>
+          <h3>Workflow Automation</h3>
+          <p>Automated bots, API integrations, and multi-step agent workflows that save manual effort.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code-branch"></i></div>
+          <h3>MVP &amp; Feature Delivery</h3>
+          <p>Rapid prototyping, bug fixing, and end-to-end implementation from idea to live deployment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="section-tag">// CONTACT</span>
+        <h2 class="section-title">Let's build something <em>reliable</em></h2>
+        <p class="section-desc">
+          Available for freelance software projects, AI integrations, and full-stack engineering opportunities.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:firomsaahmed51@gmail.com" class="contact-item">
+            <i class="fas fa-envelope"></i> firomsaahmed51@gmail.com
+          </a>
+          <a href="https://t.me/Fira385508" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <i class="fab fa-telegram"></i> Telegram: @Fira385508
+          </a>
+          <a href="tel:+251946004640" class="contact-item">
+            <i class="fas fa-phone-alt"></i> +251 94 600 4640
+          </a>
+          <a href="https://github.com/Firomsa51" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <i class="fab fa-github"></i> github.com/Firomsa51
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <!-- Replace FORMSPREE_ENDPOINT with your real https://formspree.io/f/xxxxxxx URL -->
+        <form class="form-card" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3>Project Inquiry</h3>
+          <input type="text" name="name" id="contactName" placeholder="Your name or organization" required />
+          <input type="email" name="email" id="contactEmail" placeholder="Your email address" required />
+          <select name="project_type" id="projectType" required>
+            <option value="">Select project type</option>
+            <option value="Full-Stack Website / Web App">Full-Stack Website / Web App</option>
+            <option value="AI Support Chatbot / RAG">AI Support Chatbot / RAG</option>
+            <option value="AI Agent / Automation">AI Agent / Automation</option>
+            <option value="Bug Fixes / MVP Build">Bug Fixes / MVP Build</option>
+            <option value="Other">Other</option>
+          </select>
+          <textarea name="message" id="contactMsg" rows="4" placeholder="Share your goals, timeline, and key details..." required></textarea>
+          <button type="submit" class="btn-submit" id="submitContact">
+            <i class="fas fa-paper-plane"></i> Send Inquiry
+          </button>
+          <div id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Firomsa Ahmed &mdash; Full-Stack &amp; AI Engineer</div>
+      <div>&copy; <span id="yearSpan">2026</span> Firomsa Ahmed</div>
+    </div>
+  </footer>
+
+  <div class="float-buttons">
+    <a href="https://t.me/Fira385508" class="float-icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <i class="fab fa-telegram-plane"></i>
+    </a>
+    <a href="tel:+251946004640" class="float-icon phone" aria-label="Call">
+      <i class="fas fa-phone-alt"></i>
+    </a>
   </div>
-</section>
 
-<!-- AI Assistant section -->
-<section id="assistant" class="assistant-section">
-  <div class="container assistant-grid">
-    <div class="reveal">
-      <span class="section-tag">// 24/7 AI CONCIERGE</span>
-      <h2 class="section-title">Ask my <em>AI assistant</em><br>anything about my work</h2>
-      <p class="section-desc">Knows about my AI products, full-stack development services, pricing, and how to hire me for your website or app.</p>
-      <div style="margin-top: 1.5rem;">
-        <div><i class="fas fa-check-circle" style="color:var(--accent2)"></i> Website development for any business</div>
-        <div><i class="fas fa-check-circle" style="color:var(--accent2); margin-top:0.5rem"></i> AI Voice, SaaS, automation</div>
-        <div><i class="fas fa-check-circle" style="color:var(--accent2); margin-top:0.5rem"></i> Pricing & availability</div>
-      </div>
-    </div>
-    <div class="reveal chat-card">
-      <div class="chat-header">
-        <div class="chat-avatar">🤖</div>
-        <div><strong>Firomsa AI</strong><div style="font-size:0.7rem; color:var(--accent2)">Active · full-stack + AI</div></div>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="message">
-          <div class="msg-bubble">Hello! I'm Firomsa's assistant. Ask me about custom website development, AI agents, pricing, or how to start a project. What can I help you build today?</div>
-        </div>
-      </div>
-      <div class="quick-row" id="quickRow">
-        <span class="quick-chip" data-q="Tell me about website development for my company">🌐 Build a website for my business</span>
-        <span class="quick-chip" data-q="What is SmartSupport AI?">📌 SmartSupport AI</span>
-        <span class="quick-chip" data-q="What services do you offer and pricing?">💼 Services & pricing</span>
-        <span class="quick-chip" data-q="How can I contact Firomsa?">📞 Contact info</span>
-        <span class="quick-chip" data-q="What is your tech stack?">⚙️ Tech stack</span>
-      </div>
-      <div class="chat-input-area">
-        <input type="text" class="chat-input" id="chatInput" placeholder="Ask about websites, AI, apps...">
-        <button class="chat-send" id="chatSend"><i class="fas fa-paper-plane"></i></button>
-      </div>
-    </div>
-  </div>
-</section>
+  <script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
 
-<!-- Stack & Services -->
-<section id="stack">
-  <div class="container">
-    <div class="reveal"><span class="section-tag">// ENGINEERING DNA</span><h2 class="section-title">Modern <em>Full Stack</em> + AI</h2></div>
-    <div class="stack-grid reveal">
-      <div class="stack-card"><i class="fas fa-code"></i> <strong>Frontend</strong><br>React, Next.js, TypeScript, Tailwind, Framer</div>
-      <div class="stack-card"><i class="fas fa-server"></i> <strong>Backend</strong><br>Node.js, Python, Express, Supabase, PostgreSQL</div>
-      <div class="stack-card"><i class="fas fa-brain"></i> <strong>AI/LLM</strong><br>OpenAI, LangChain, RAG, Voice AI, Embeddings</div>
-      <div class="stack-card"><i class="fas fa-cloud"></i> <strong>Deployment</strong><br>Vercel, Docker, CI/CD, Cloudflare</div>
-    </div>
-  </div>
-</section>
+  <script>
+    const yearEl = document.getElementById("yearSpan");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
 
-<section id="services" style="background: var(--surface);">
-  <div class="container">
-    <div class="reveal"><span class="section-tag">// SERVICES</span><h2 class="section-title">What I <em>deliver</em> for clients</h2></div>
-    <div class="services-grid reveal">
-      <div class="service-card"><div class="service-icon"><i class="fas fa-globe"></i></div><h3>Full Stack Websites</h3><p>Custom websites for companies, startups, portfolios, e-commerce, dashboards — fully responsive, modern, and fast.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-robot"></i></div><h3>AI Agent Development</h3><p>Autonomous agents, workflow automation, decision-making systems.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-microphone"></i></div><h3>Voice AI Systems</h3><p>Conversational voice agents for telephony & support.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-headset"></i></div><h3>AI Support Automation</h3><p>Custom RAG pipelines (SmartSupport AI blueprint).</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fab fa-telegram"></i></div><h3>Telegram Bots</h3><p>Scalable bots with AI & payments.</p></div>
-      <div class="service-card"><div class="service-icon"><i class="fas fa-cubes"></i></div><h3>SaaS Product Dev</h3><p>From MVP to launch: auth, billing, AI features, analytics.</p></div>
-    </div>
-  </div>
-</section>
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (hamburgerBtn && mobileMenu) {
+      hamburgerBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.remove("open"));
+      });
+    }
 
-<!-- Contact with phone number -->
-<section id="contact" class="contact-section">
-  <div class="container contact-grid">
-    <div class="reveal">
-      <span class="section-tag">// START A PROJECT</span>
-      <h2 class="section-title">Let's build your <em>website or AI product</em></h2>
-      <div class="contact-links">
-        <a href="mailto:firomsaahmed51@gmail.com" class="contact-item"><i class="fas fa-envelope fa-lg"></i> firomsaahmed51@gmail.com</a>
-        <a href="https://t.me/Fira385508" target="_blank" class="contact-item"><i class="fab fa-telegram fa-lg"></i> Telegram: @Fira385508 (fastest)</a>
-        <a href="tel:+251946004640" class="contact-item"><i class="fas fa-phone-alt fa-lg"></i> +251 94 600 4640</a>
-        <a href="https://github.com/Firomsa51" target="_blank" class="contact-item"><i class="fab fa-github"></i> GitHub / Firomsa51</a>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="form-card">
-        <h3>Tell me about your project</h3>
-        <input type="text" id="contactName" placeholder="Your name / company">
-        <input type="email" id="contactEmail" placeholder="Email address" style="margin-top:1rem">
-        <select id="projectType" style="margin-top:1rem">
-          <option value="">What do you need?</option>
-          <option value="Full website">Full website for my business</option>
-          <option value="AI Agent / Chatbot">AI Agent / Chatbot</option>
-          <option value="Voice AI">Voice AI System</option>
-          <option value="SaaS platform">SaaS platform</option>
-          <option value="Telegram Bot">Telegram Bot</option>
-          <option value="Other">Other / Custom</option>
-        </select>
-        <textarea id="contactMsg" rows="3" placeholder="Describe your idea, timeline, budget..."></textarea>
-        <button class="btn-submit" id="submitContact"><i class="fas fa-paper-plane"></i> Send request</button>
-        <p style="font-size:0.7rem; margin-top:1rem; color:var(--dim)">I reply within a few hours via Telegram or phone.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    const assistantKB = {
+      smartsupport:
+        "SmartSupport AI is an AI support web platform built to index knowledge documents, configure assistants, and embed support chat into websites.",
+      webdev:
+        "I build full-stack web applications, responsive business websites, and backend APIs using modern frontend and backend tools.",
+      stack:
+        "Core stack: React, Next.js, TypeScript, Tailwind, Python, Node.js, PostgreSQL, Supabase, LLM/RAG workflows, and Vercel.",
+      contact:
+        "Reach out via email (firomsaahmed51@gmail.com), Telegram (@Fira385508), phone (+251 94 600 4640), or the inquiry form below.",
+    };
 
-<footer>
-  <div>Firomsa Ahmed — AI Engineer & Full Stack Developer</div>
-  <div>© 2026 • Building websites, AI, and SaaS</div>
-</footer>
+    function getAssistantReply(rawMessage) {
+      const msg = rawMessage.toLowerCase();
+      if (msg.includes("smartsupport") || msg.includes("rag") || msg.includes("chatbot")) {
+        return assistantKB.smartsupport;
+      }
+      if (msg.includes("web") || msg.includes("site") || msg.includes("full-stack") || msg.includes("fullstack") || msg.includes("app")) {
+        return assistantKB.webdev;
+      }
+      if (msg.includes("stack") || msg.includes("tech") || msg.includes("python") || msg.includes("react")) {
+        return assistantKB.stack;
+      }
+      if (msg.includes("contact") || msg.includes("email") || msg.includes("telegram") || msg.includes("phone") || msg.includes("hire")) {
+        return assistantKB.contact;
+      }
+      return "I can answer questions about SmartSupport AI, custom web development, my tech stack, or how to contact Firomsa.";
+    }
 
-<div class="float-buttons">
-  <a href="https://t.me/Fira385508" class="float-icon" target="_blank"><i class="fab fa-telegram-plane"></i></a>
-  <a href="tel:+251946004640" class="float-icon phone"><i class="fas fa-phone-alt"></i></a>
-</div>
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const chatSend = document.getElementById("chatSend");
+    const quickRow = document.getElementById("quickRow");
 
-<!-- SmartSupport AI Embed Code -->
-<script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
+    function appendMessage(text, sender) {
+      if (!chatMessages) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = sender === "user" ? "message user" : "message";
 
-<script>
-  // Enhanced knowledge base includes full-stack web development
-  const assistantKB = {
-    "website development": "Yes, I build full-stack websites for any person or company — from simple landing pages to complex web apps. I use React, Next.js, Node.js, and modern stacks. Just tell me your requirements and I'll deliver a professional, responsive site.",
-    "full stack": "I develop complete full-stack web applications: frontend (React/Next.js/Tailwind), backend (Node.js/Python/Supabase), databases, authentication, payment integration, and deployment.",
-    "smartsupport ai": "SmartSupport AI is my flagship SaaS product: an AI customer support platform that lets businesses train chatbots on their own docs. Uses RAG + GPT-4o, analytics, and one-line embed.",
-    "voice agent": "AI Voice Agent is a next-gen conversational voice AI for business phone automation. It handles inbound/outbound calls, understands natural language, and integrates with CRM.",
-    "services": "I offer: Full Stack Websites ($800+), AI Agent Development ($1.5k+), Voice AI Systems ($2k+), AI Support Automation, Telegram Bots ($500+), SaaS development ($3k+). Contact for exact quote.",
-    "pricing": "Pricing depends on scope: A business website starts at $800, AI chatbots from $1.2k, Voice AI from $2k, complete SaaS from $4k. Reach out via Telegram @Fira385508 for an accurate estimate.",
-    "contact": "You can reach me via Telegram @Fira385508, phone +251946004640, or email firomsaahmed51@gmail.com. I'm available for freelance & long-term contracts.",
-    "tech stack": "My stack: React, Next.js, Node.js, Python, Supabase, PostgreSQL, Tailwind, OpenAI, LangChain, Vercel. I build modern, performant web apps.",
-  };
-  function getAssistantReply(message) {
-    let m = message.toLowerCase();
-    if (m.includes("website") || m.includes("site") || m.includes("web development") || m.includes("company website")) return assistantKB["website development"];
-    if (m.includes("full stack") || m.includes("web app")) return assistantKB["full stack"];
-    if (m.includes("smartsupport") || m.includes("smart support")) return assistantKB["smartsupport ai"];
-    if (m.includes("voice agent") || m.includes("voice ai")) return assistantKB["voice agent"];
-    if (m.includes("service") || m.includes("offer") || m.includes("pricing") || m.includes("price")) return assistantKB["services"];
-    if (m.includes("contact") || m.includes("phone") || m.includes("number")) return assistantKB["contact"];
-    if (m.includes("stack") || m.includes("technology") || m.includes("tech")) return assistantKB["tech stack"];
-    return "I'm Firomsa's assistant. I can help with custom website development, AI agents, voice AI, or SaaS. Could you specify what you're looking to build? Or contact me directly on Telegram @Fira385508.";
-  }
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
 
-  const chatMessagesDiv = document.getElementById('chatMessages');
-  const chatInput = document.getElementById('chatInput');
-  const chatSendBtn = document.getElementById('chatSend');
-  function addMessage(role, text) {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = `message ${role}`;
-    msgDiv.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>`;
-    chatMessagesDiv.appendChild(msgDiv);
-    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
-  }
-  function showTypingAndReply(userMsg) {
-    const typingDiv = document.createElement('div');
-    typingDiv.className = 'message';
-    typingDiv.id = 'typingIndicator';
-    typingDiv.innerHTML = `<div class="msg-bubble"><i class="fas fa-ellipsis-h"></i> thinking...</div>`;
-    chatMessagesDiv.appendChild(typingDiv);
-    chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
-    setTimeout(() => {
-      document.getElementById('typingIndicator')?.remove();
-      const reply = getAssistantReply(userMsg);
-      addMessage('assistant', reply);
-    }, 500);
-  }
-  function sendUserMessage() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-    addMessage('user', text);
-    chatInput.value = '';
-    showTypingAndReply(text);
-  }
-  chatSendBtn.addEventListener('click', sendUserMessage);
-  chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendUserMessage(); });
-  document.querySelectorAll('.quick-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const q = chip.getAttribute('data-q');
-      chatInput.value = q;
-      sendUserMessage();
-    });
-  });
+      wrapper.appendChild(bubble);
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
 
-  function showToast(msg) {
-    const toast = document.createElement('div');
-    toast.style.position = 'fixed';
-    toast.style.bottom = '20px';
-    toast.style.left = '20px';
-    toast.style.background = '#0f1622';
-    toast.style.color = '#2ceaa3';
-    toast.style.padding = '10px 18px';
-    toast.style.borderRadius = '30px';
-    toast.style.borderLeft = '3px solid #2ceaa3';
-    toast.style.zIndex = '9999';
-    toast.innerText = msg;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
-  }
-  document.getElementById('submitContact').addEventListener('click', () => {
-    const name = document.getElementById('contactName').value;
-    if (!name) { showToast("Please enter your name."); return; }
-    showToast("✓ Message received! I'll reply within hours on Telegram.");
-    document.getElementById('contactName').value = '';
-    document.getElementById('contactEmail').value = '';
-    document.getElementById('projectType').value = '';
-    document.getElementById('contactMsg').value = '';
-  });
+    function sendChatMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, "user");
+      const reply = getAssistantReply(trimmed);
+      setTimeout(() => appendMessage(reply, "bot"), 180);
+    }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if (chatSend && chatInput) {
+      chatSend.addEventListener("click", () => {
+        sendChatMessage(chatInput.value);
+        chatInput.value = "";
+        chatInput.focus();
+      });
 
-  document.querySelector('.hamburger').addEventListener('click', () => {
-    document.querySelector('.mobile-menu').classList.toggle('open');
-  });
-  document.querySelectorAll('.mobile-menu a').forEach(a => {
-    a.addEventListener('click', () => document.querySelector('.mobile-menu').classList.remove('open'));
-  });
-</script>
+      chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          sendChatMessage(chatInput.value);
+          chatInput.value = "";
+        }
+      });
+    }
+
+    if (quickRow) {
+      quickRow.querySelectorAll(".quick-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const q = chip.getAttribute("data-q") || chip.textContent || "";
+          sendChatMessage(q);
+        });
+      });
+    }
+
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    if (contactForm && formFeedback) {
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (contactForm.action.includes("YOUR_FORM_ID")) {
+          formFeedback.textContent =
+            "Set your Formspree endpoint URL in the form action attribute to enable live submissions.";
+          return;
+        }
+
+        formFeedback.textContent = "Sending inquiry...";
+        try {
+          const response = await fetch(contactForm.action, {
+            method: contactForm.method,
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" },
+          });
+          if (response.ok) {
+            contactForm.reset();
+            formFeedback.textContent = "Inquiry sent. Thank you for reaching out.";
+          } else {
+            formFeedback.textContent = "Unable to send inquiry right now. Please try again or use Telegram.";
+          }
+        } catch {
+          formFeedback.textContent = "Network error. Please try again or contact via Telegram.";
+        }
+      });
+    }
+  </script>
 </body>
 </html>
