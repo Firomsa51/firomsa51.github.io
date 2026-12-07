@@ -438,6 +438,12 @@
       margin-bottom: 1.1rem;
     }
 
+    .project-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
     .project-link {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -876,37 +882,44 @@
                 assistants, and deploy chat support on their websites.
               </p>
             </div>
-            <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
-              Open Live App &rarr;
-            </a>
+            <div class="project-links">
+              <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                Live Demo &rarr;
+              </a>
+            </div>
           </div>
         </article>
 
         <article class="project-card secondary">
           <div class="project-visual">
             <div style="text-align: center;">
-              <i class="fas fa-layer-group fa-3x" style="color: var(--accent2); margin-bottom: 0.8rem; display: block;"></i>
-              <span class="stat-pill">React / Next.js</span>
-              <span class="stat-pill">Python / Node.js</span>
-              <span class="stat-pill">PostgreSQL / Supabase</span>
+              <i class="fas fa-print fa-3x" style="color: var(--accent2); margin-bottom: 0.8rem; display: block;"></i>
+              <span class="stat-pill">PWA Web App</span>
+              <span class="stat-pill">Quote &amp; WhatsApp</span>
+              <span class="stat-pill">Trilingual Bot</span>
             </div>
           </div>
           <div class="project-info">
             <div>
               <div class="project-tags">
+                <span class="tag">Client Project</span>
                 <span class="tag">Full-Stack</span>
-                <span class="tag">Web Apps</span>
-                <span class="tag">APIs</span>
+                <span class="tag">PWA</span>
               </div>
-              <h3 class="project-name">Custom Web Applications</h3>
+              <h3 class="project-name">Hanif Printing</h3>
               <p class="project-desc">
-                Responsive web platforms, dashboards, business sites, and backend APIs designed for
-                clean UX, maintainability, and reliable deployment.
+                Web application and PWA for a printing and design business in Harar, supporting quote
+                requests, WhatsApp contact, and a trilingual Telegram bot.
               </p>
             </div>
-            <a href="https://github.com/Firomsa51" target="_blank" rel="noopener noreferrer" class="project-link">
-              View GitHub &rarr;
-            </a>
+            <div class="project-links">
+              <a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                Live Demo &rarr;
+              </a>
+              <a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener noreferrer" class="project-link">
+                Repository &rarr;
+              </a>
+            </div>
           </div>
         </article>
 
@@ -930,9 +943,11 @@
                 and repeatable project execution.
               </p>
             </div>
-            <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener noreferrer" class="project-link">
-              View Repository &rarr;
-            </a>
+            <div class="project-links">
+              <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener noreferrer" class="project-link">
+                View Repository &rarr;
+              </a>
+            </div>
           </div>
         </article>
 
@@ -956,9 +971,11 @@
                 organization, and automated workflows.
               </p>
             </div>
-            <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener noreferrer" class="project-link">
-              View Repository &rarr;
-            </a>
+            <div class="project-links">
+              <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener noreferrer" class="project-link">
+                View Repository &rarr;
+              </a>
+            </div>
           </div>
         </article>
       </div>
@@ -993,15 +1010,15 @@
         <div class="chat-messages" id="chatMessages">
           <div class="message">
             <div class="msg-bubble">
-              Hi! Ask me about SmartSupport AI, custom web development, my tech stack, or how to get in touch.
+              Hi! Ask me about SmartSupport AI, Hanif Printing, custom web development, or how to get in touch.
             </div>
           </div>
         </div>
 
         <div class="quick-row" id="quickRow">
           <span class="quick-chip" data-q="Tell me about SmartSupport AI">SmartSupport AI</span>
+          <span class="quick-chip" data-q="Tell me about Hanif Printing">Hanif Printing</span>
           <span class="quick-chip" data-q="What web development services do you build?">Web Development</span>
-          <span class="quick-chip" data-q="What is your tech stack?">Tech Stack</span>
           <span class="quick-chip" data-q="How can I contact you?">Contact</span>
         </div>
 
@@ -1098,7 +1115,7 @@
       </div>
 
       <div class="reveal">
-        <!-- Replace FORMSPREE_ENDPOINT with your real https://formspree.io/f/xxxxxxx URL -->
+        <!-- Replace YOUR_FORM_ID below with your real Formspree form ID -->
         <form class="form-card" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <h3>Project Inquiry</h3>
           <input type="text" name="name" id="contactName" placeholder="Your name or organization" required />
@@ -1159,6 +1176,8 @@
     const assistantKB = {
       smartsupport:
         "SmartSupport AI is an AI support web platform built to index knowledge documents, configure assistants, and embed support chat into websites.",
+      hanifprinting:
+        "Hanif Printing is a web app and PWA built for a printing and design business in Harar, featuring quote requests, WhatsApp integration, and a trilingual Telegram bot.",
       webdev:
         "I build full-stack web applications, responsive business websites, and backend APIs using modern frontend and backend tools.",
       stack:
@@ -1169,6 +1188,9 @@
 
     function getAssistantReply(rawMessage) {
       const msg = rawMessage.toLowerCase();
+      if (msg.includes("hanif") || msg.includes("printing")) {
+        return assistantKB.hanifprinting;
+      }
       if (msg.includes("smartsupport") || msg.includes("rag") || msg.includes("chatbot")) {
         return assistantKB.smartsupport;
       }
@@ -1181,7 +1203,7 @@
       if (msg.includes("contact") || msg.includes("email") || msg.includes("telegram") || msg.includes("phone") || msg.includes("hire")) {
         return assistantKB.contact;
       }
-      return "I can answer questions about SmartSupport AI, custom web development, my tech stack, or how to contact Firomsa.";
+      return "I can answer questions about SmartSupport AI, Hanif Printing, custom web development, my tech stack, or how to contact Firomsa.";
     }
 
     const chatMessages = document.getElementById("chatMessages");
