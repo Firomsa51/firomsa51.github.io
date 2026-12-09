@@ -1,1294 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Firomsa Ahmed — Full-Stack &amp; AI Engineer</title>
-  <meta
-    name="description"
-    content="Firomsa Ahmed — Full-Stack & AI Engineer building AI support agents, automation workflows, custom web applications, and SaaS products."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-  />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots</title>
+  <meta name="description" content="I build AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad. English, Afaan Oromo and Amharic.">
+  <meta property="og:title" content="Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots">
+  <meta property="og:description" content="AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad.">
+  <meta name="theme-color" content="#050b16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #010409;
-      --surface: #0a0f1a;
-      --card: #0f1622;
-      --card-hover: #16202e;
-      --border: rgba(62, 158, 255, 0.1);
-      --border-glow: rgba(62, 158, 255, 0.28);
-      --text: #edf4ff;
-      --muted: #8ba3c4;
-      --dim: #526a8a;
-      --accent: #3e9eff;
-      --accent2: #2ceaa3;
-      --accent3: #b48cff;
-      --font-display: 'DM Serif Display', serif;
-      --font-sans: 'Syne', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --glow: 0 0 32px rgba(62, 158, 255, 0.18);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      overflow-x: hidden;
-      line-height: 1.55;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(62, 158, 255, 0.06) 0%, transparent 55%),
-        radial-gradient(circle at 82% 72%, rgba(180, 140, 255, 0.04) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      width: min(92%, 1280px);
-      margin: 0 auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 1rem 0;
-      background: rgba(1, 4, 9, 0.8);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .nav-cta {
-      background: rgba(62, 158, 255, 0.09);
-      border: 1px solid var(--border-glow);
-      padding: 0.5rem 1.25rem;
-      border-radius: 40px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      text-decoration: none;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .nav-cta:hover {
-      background: rgba(62, 158, 255, 0.16);
-      border-color: var(--accent);
-    }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-
-    .hamburger span {
-      width: 24px;
-      height: 2px;
-      background: var(--muted);
-      border-radius: 2px;
-      transition: 0.3s;
-    }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      width: 100%;
-      background: rgba(10, 15, 26, 0.98);
-      backdrop-filter: blur(24px);
-      padding: 1.75rem 2rem;
-      border-bottom: 1px solid var(--border);
-      z-index: 999;
-    }
-
-    .mobile-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .mobile-menu a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-top: 96px;
-      padding-bottom: 40px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: rgba(62, 158, 255, 0.08);
-      border: 1px solid rgba(62, 158, 255, 0.22);
-      padding: 0.35rem 1.15rem;
-      border-radius: 40px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent2);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-sub {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 0.14em;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      line-height: 1.06;
-      margin-bottom: 1.25rem;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-description {
-      font-size: 1.04rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.85rem;
-      border-radius: 40px;
-      background: linear-gradient(105deg, var(--accent), #1a5cff);
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 16px rgba(62, 158, 255, 0.28);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.85rem;
-      border-radius: 40px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-glow);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(62, 158, 255, 0.06);
-    }
-
-    /* Sections */
-    section {
-      padding: 90px 0;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent2);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      display: inline-block;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 2.9rem);
-      line-height: 1.18;
-      margin-bottom: 0.9rem;
-    }
-
-    .section-title em {
-      color: var(--accent);
-      font-style: italic;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 620px;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      margin-top: 2.5rem;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      overflow: hidden;
-      transition: all 0.28s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-glow);
-      background: var(--card-hover);
-      box-shadow: var(--glow);
-    }
-
-    .project-card.featured {
-      grid-column: span 7;
-    }
-
-    .project-card.secondary {
-      grid-column: span 5;
-    }
-
-    .project-card.full-secondary {
-      grid-column: span 6;
-    }
-
-    .project-visual {
-      min-height: 220px;
-      padding: 1.5rem;
-      background: #040914;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dashboard-mock {
-      width: 100%;
-      max-width: 460px;
-      background: rgba(15, 22, 34, 0.95);
-      border-radius: 18px;
-      padding: 1.1rem;
-      border: 1px solid rgba(62, 158, 255, 0.22);
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin: 0.75rem 0;
-    }
-
-    .stat-pill {
-      background: rgba(62, 158, 255, 0.09);
-      border: 1px solid rgba(62, 158, 255, 0.16);
-      border-radius: 24px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      color: var(--text);
-      display: inline-block;
-    }
-
-    .code-snip {
-      background: #010409;
-      border-radius: 10px;
-      padding: 0.65rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--accent2);
-      overflow-x: auto;
-    }
-
-    .project-info {
-      padding: 1.5rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-tags {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      background: rgba(62, 158, 255, 0.09);
-      border: 1px solid rgba(62, 158, 255, 0.18);
-      padding: 0.22rem 0.65rem;
-      border-radius: 20px;
-      color: var(--accent);
-    }
-
-    .project-name {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .project-link {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent2);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Assistant Section */
-    .assistant-section {
-      background: var(--surface);
-    }
-
-    .assistant-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .chat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 1rem 1.4rem;
-      background: rgba(62, 158, 255, 0.05);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .chat-avatar {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(145deg, var(--accent), var(--accent3));
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .chat-messages {
-      height: 320px;
-      overflow-y: auto;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .message {
-      display: flex;
-      max-width: 88%;
-    }
-
-    .message.user {
-      margin-left: auto;
-    }
-
-    .msg-bubble {
-      background: rgba(62, 158, 255, 0.1);
-      border: 1px solid rgba(62, 158, 255, 0.14);
-      border-radius: 18px;
-      padding: 0.7rem 0.95rem;
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .message.user .msg-bubble {
-      background: rgba(180, 140, 255, 0.15);
-      border-color: rgba(180, 140, 255, 0.25);
-    }
-
-    .quick-row {
-      padding: 0.4rem 1rem 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .quick-chip {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      background: rgba(62, 158, 255, 0.06);
-      border: 1px solid rgba(62, 158, 255, 0.16);
-      border-radius: 24px;
-      padding: 0.32rem 0.8rem;
-      cursor: pointer;
-      transition: 0.2s;
-      color: var(--muted);
-    }
-
-    .quick-chip:hover {
-      background: rgba(62, 158, 255, 0.14);
-      color: var(--accent);
-    }
-
-    .chat-input-area {
-      display: flex;
-      gap: 0.65rem;
-      padding: 0.75rem 1rem 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .chat-input {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 0.65rem 1rem;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .chat-input:focus {
-      border-color: var(--accent);
-    }
-
-    .chat-send {
-      background: var(--accent);
-      border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      color: #ffffff;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    /* Stack & Services */
-    .stack-grid,
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-      margin-top: 2rem;
-    }
-
-    .stack-card,
-    .service-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.4rem;
-    }
-
-    .stack-card strong {
-      display: inline-block;
-      margin-bottom: 0.35rem;
-      font-size: 1rem;
-    }
-
-    .stack-card span,
-    .service-card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      background: rgba(62, 158, 255, 0.1);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-
-    .service-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.35rem;
-    }
-
-    /* Contact */
-    .contact-section {
-      background: var(--surface);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      margin-top: 1.4rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 0.95rem 1.1rem;
-      text-decoration: none;
-      transition: 0.2s;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .contact-item:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-    }
-
-    .form-card {
-      background: var(--card);
-      border-radius: 26px;
-      padding: 1.8rem;
-      border: 1px solid var(--border);
-    }
-
-    .form-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .form-card input,
-    .form-card textarea,
-    .form-card select {
-      width: 100%;
-      padding: 0.78rem 0.95rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      margin-top: 0.85rem;
-    }
-
-    .form-card input:focus,
-    .form-card textarea:focus,
-    .form-card select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .btn-submit {
-      background: linear-gradient(135deg, var(--accent), #1a5cff);
-      width: 100%;
-      padding: 0.85rem;
-      border: none;
-      border-radius: 30px;
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 1rem;
-    }
-
-    #formFeedback {
-      font-size: 0.82rem;
-      margin-top: 0.75rem;
-      color: var(--accent2);
-      min-height: 1.2rem;
-    }
-
-    footer {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .float-buttons {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 900;
-    }
-
-    .float-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(145deg, #26a5e4, #1e7ba6);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 1.35rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      text-decoration: none;
-    }
-
-    .float-icon.phone {
-      background: linear-gradient(145deg, #2ceaa3, #1b9e6b);
-    }
-
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    @media (max-width: 1024px) {
-      .projects-grid .project-card {
-        grid-column: span 12 !important;
-      }
-      .assistant-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links,
-      .nav-cta {
-        display: none;
-      }
-      .hamburger {
-        display: flex;
-      }
-      section {
-        padding: 68px 0;
-      }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#050b16;--surface:#0a1220;--card:#0e1829;--border:rgba(120,170,255,.12);
+      --text:#eaf1ff;--muted:#93a7c6;--accent:#4aa3ff;--accent2:#2ceaa3;
+      --serif:'DM Serif Display',serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(100% - 32px,1120px);margin:0 auto}
+    section{padding:84px 0}
+    .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem;display:block}
+    h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;margin-bottom:.8rem}
+    h2 em{color:var(--accent)}
+    .lead{color:var(--muted);max-width:640px}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,11,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{font-family:var(--serif);font-size:1.4rem}
+    .links{display:flex;gap:1.8rem;align-items:center;list-style:none;font-size:.9rem;color:var(--muted)}
+    .links a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+    .btn-p{background:var(--accent);color:#04101f}
+    .btn-p:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-g{border-color:var(--border);color:var(--text);background:rgba(255,255,255,.02)}
+    .btn-g:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-sm{padding:.5rem 1.1rem;font-size:.85rem}
+    .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+    .mmenu{display:none;flex-direction:column;gap:1rem;padding:1.2rem 16px 1.5rem;background:var(--surface);border-bottom:1px solid var(--border)}
+    .mmenu.open{display:flex}
+
+    .hero{padding:150px 0 90px;position:relative}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 15% 20%,rgba(74,163,255,.14),transparent 70%),radial-gradient(40% 40% at 90% 60%,rgba(44,234,163,.07),transparent 70%);pointer-events:none}
+    .badge{display:inline-block;font-family:var(--mono);font-size:.72rem;color:var(--accent2);border:1px solid rgba(44,234,163,.3);border-radius:999px;padding:.3rem .9rem;margin-bottom:1.4rem}
+    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;margin-bottom:1.2rem;max-width:860px}
+    .hero h1 em{color:var(--accent)}
+    .hero p{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:2rem}
+    .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.2rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+    .chip{font-size:.8rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.3rem .85rem}
+
+    .toggle{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:4px;margin:1.4rem 0 .4rem;background:var(--card)}
+    .toggle button{background:none;border:0;color:var(--muted);padding:.5rem 1.2rem;border-radius:999px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+    .toggle button.on{background:var(--accent);color:#04101f}
+    .note{font-size:.82rem;color:var(--muted)}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:1.6rem}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:1.6rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;transition:.25s}
+    .card:hover{border-color:rgba(74,163,255,.4);transform:translateY(-3px)}
+    .ico{font-size:1.8rem;margin-bottom:.8rem}
+    .card h3{font-size:1.2rem;margin-bottom:.5rem}
+    .card p{color:var(--muted);font-size:.93rem}
+    .card ul{list-style:none;margin:1rem 0;color:var(--muted);font-size:.9rem;flex:1}
+    .card li{padding-left:1.3rem;position:relative;margin-bottom:.4rem}
+    .card li::before{content:"✓";position:absolute;left:0;color:var(--accent2)}
+    .price{font-family:var(--serif);font-size:1.7rem;margin-top:.4rem}
+    .price small{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+    .alt{background:var(--surface)}
+    .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0}
+    .tags span{font-family:var(--mono);font-size:.68rem;color:var(--accent);background:rgba(74,163,255,.08);border-radius:999px;padding:.2rem .65rem}
+    .links-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem;font-size:.9rem;font-weight:600;color:var(--accent)}
+    .links-row a:hover{text-decoration:underline}
+    .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:1.6rem}
+    .step{counter-increment:s;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem}
+    .step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(74,163,255,.12);color:var(--accent);font-weight:700;margin-bottom:.9rem}
+    .step h3{margin-bottom:.4rem;font-size:1.05rem}
+    .step p{color:var(--muted);font-size:.92rem}
+    .market h3{display:flex;align-items:center;gap:.6rem}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;margin-top:1.6rem}
+    .clist{display:flex;flex-direction:column;gap:.8rem}
+    .citem{display:flex;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;font-size:.95rem;overflow-wrap:anywhere}
+    .citem:hover{border-color:var(--accent)}
+    form{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem}
+    label{display:block;font-size:.82rem;color:var(--muted);margin:.9rem 0 .35rem}
+    label:first-of-type{margin-top:0}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:.75rem .9rem;font:inherit;font-size:.95rem}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+    .fbtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+    .fbtns .btn{flex:1;min-width:150px}
+    footer{border-top:1px solid var(--border);padding:1.6rem 0;color:var(--muted);font-size:.85rem}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+    @media (max-width:860px){
+      .links,.nav-cta{display:none}.burger{display:block}
+      .grid3,.grid2,.steps,.contact-grid{grid-template-columns:1fr}
+      section{padding:64px 0}
+      .hero{padding:120px 0 64px}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo">Firomsa</a>
-      <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#assistant">Assistant</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-cta">
-        <i class="fas fa-external-link-alt"></i> SmartSupport AI
-      </a>
-      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#projects">Projects</a>
-    <a href="#assistant">Assistant</a>
-    <a href="#stack">Stack</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-    <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer">SmartSupport AI &rarr;</a>
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">Firomsa Ahmed</a>
+    <ul class="links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-p btn-sm nav-cta">Get a quote</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
-
-   <section class="hero">
-    <div class="container">
-      <div class="hero-badge"><i class="fas fa-bolt"></i> Full-Stack &amp; AI Engineer</div>
-      <div class="hero-sub">AI AGENTS &middot; CUSTOM WEB APPS &middot; AUTOMATION &middot; SAAS</div>
-      <h1><span class="gradient-text">Firomsa Ahmed</span><br />AI &amp; web systems built to grow your business.</h1>
-      <p class="hero-description">
-        I design and build custom web applications, AI support agents, and automated workflows that
-        save time, streamline operations, and turn visitors into customers.
-      </p>
-      <div class="hero-cta">
-        <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <i class="fas fa-rocket"></i> Explore SmartSupport AI
-        </a>
-        <a href="#contact" class="btn-ghost">
-          <i class="fas fa-paper-plane"></i> Start a Project
-        </a>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="projects">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-tag">// SELECTED PROJECTS</span>
-        <h2 class="section-title">Products &amp; <em>engineering</em><br />built from scratch</h2>
-      </div>
-
-      <div class="projects-grid reveal">
-        <article class="project-card featured">
-          <div class="project-visual">
-            <div class="dashboard-mock">
-              <div style="font-weight: 700; font-size: 0.78rem; color: var(--accent);">
-                <i class="fas fa-robot"></i> SmartSupport AI Workspace
-              </div>
-              <div class="stats-row">
-                <span class="stat-pill">Knowledge Base RAG</span>
-                <span class="stat-pill">Custom Chatbots</span>
-                <span class="stat-pill">Embeddable Widget</span>
-              </div>
-              <div class="code-snip">&lt;script src="https://smart-support-ai-api-server.vercel.app/widget.js" async&gt;&lt;/script&gt;</div>
-              <div style="font-size: 0.72rem; margin-top: 0.65rem; color: var(--accent2);">
-                Train assistants on documentation and embed into web apps.
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-tags">
-                <span class="tag">RAG</span>
-                <span class="tag">LLM</span>
-                <span class="tag">Full-Stack</span>
-              </div>
-              <h3 class="project-name">SmartSupport AI</h3>
-              <p class="project-desc">
-                AI customer support web application enabling businesses to index documents, configure
-                assistants, and deploy chat support on their websites.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
-                Live Demo &rarr;
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card secondary">
-          <div class="project-visual">
-            <div style="text-align: center;">
-              <i class="fas fa-print fa-3x" style="color: var(--accent2); margin-bottom: 0.8rem; display: block;"></i>
-              <span class="stat-pill">PWA Web App</span>
-              <span class="stat-pill">Quote &amp; WhatsApp</span>
-              <span class="stat-pill">Trilingual Bot</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-tags">
-                <span class="tag">Client Project</span>
-                <span class="tag">Full-Stack</span>
-                <span class="tag">PWA</span>
-              </div>
-              <h3 class="project-name">Hanif Printing</h3>
-              <p class="project-desc">
-                Web application and PWA for a printing and design business in Harar, supporting quote
-                requests, WhatsApp contact, and a trilingual Telegram bot.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
-                Live Demo &rarr;
-              </a>
-              <a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener noreferrer" class="project-link">
-                Repository &rarr;
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card full-secondary">
-          <div class="project-visual">
-            <div style="text-align: center;">
-              <i class="fas fa-diagram-project fa-3x" style="color: var(--accent3); margin-bottom: 0.8rem; display: block;"></i>
-              <span class="stat-pill">Multi-Step Agents</span>
-              <span class="stat-pill">Workflow Automation</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-tags">
-                <span class="tag">AI Agents</span>
-                <span class="tag">Python</span>
-              </div>
-              <h3 class="project-name">AI Agentic Freelance Workflow</h3>
-              <p class="project-desc">
-                Agentic automation workflow structured to assist with task decomposition, planning,
-                and repeatable project execution.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener noreferrer" class="project-link">
-                View Repository &rarr;
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card full-secondary">
-          <div class="project-visual">
-            <div style="text-align: center;">
-              <i class="fas fa-terminal fa-3x" style="color: var(--accent); margin-bottom: 0.8rem; display: block;"></i>
-              <span class="stat-pill">Python Assistant</span>
-              <span class="stat-pill">Automation Tools</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div>
-              <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">Automation</span>
-              </div>
-              <h3 class="project-name">AI Secretary &amp; Bot Tools</h3>
-              <p class="project-desc">
-                Practical Python assistants and service bots built to streamline messaging, task
-                organization, and automated workflows.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener noreferrer" class="project-link">
-                View Repository &rarr;
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="assistant" class="assistant-section">
-    <div class="container assistant-grid">
-      <div class="reveal">
-        <span class="section-tag">// PROJECT GUIDE</span>
-        <h2 class="section-title">Quick answers about<br />my <em>work &amp; stack</em></h2>
-        <p class="section-desc">
-          Use the interactive guide to explore how I build web applications, AI support workflows,
-          and custom software solutions.
-        </p>
-        <div style="margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--muted); font-size: 0.92rem;">
-          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> Full-stack web apps &amp; business websites</div>
-          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> AI support chatbots &amp; workflow automation</div>
-          <div><i class="fas fa-check-circle" style="color: var(--accent2);"></i> Open to freelance builds &amp; engineering roles</div>
-        </div>
-      </div>
-
-      <div class="reveal chat-card">
-        <div class="chat-header">
-          <div class="chat-avatar"><i class="fas fa-robot" style="color: #fff;"></i></div>
-          <div>
-            <strong>Firomsa Guide</strong>
-            <div style="font-size: 0.72rem; color: var(--accent2);">Interactive Q&amp;A</div>
-          </div>
-        </div>
-
-        <div class="chat-messages" id="chatMessages">
-          <div class="message">
-            <div class="msg-bubble">
-              Hi! Ask me about SmartSupport AI, Hanif Printing, custom web development, or how to get in touch.
-            </div>
-          </div>
-        </div>
-
-        <div class="quick-row" id="quickRow">
-          <span class="quick-chip" data-q="Tell me about SmartSupport AI">SmartSupport AI</span>
-          <span class="quick-chip" data-q="Tell me about Hanif Printing">Hanif Printing</span>
-          <span class="quick-chip" data-q="What web development services do you build?">Web Development</span>
-          <span class="quick-chip" data-q="How can I contact you?">Contact</span>
-        </div>
-
-        <div class="chat-input-area">
-          <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question..." />
-          <button type="button" class="chat-send" id="chatSend" aria-label="Send message">
-            <i class="fas fa-paper-plane"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-tag">// TECHNICAL STACK</span>
-        <h2 class="section-title">Tools for <em>full-stack</em> &amp; AI</h2>
-      </div>
-      <div class="stack-grid reveal">
-        <div class="stack-card">
-          <strong>Frontend</strong><br />
-          <span>React, Next.js, TypeScript, HTML5, CSS3, Tailwind</span>
-        </div>
-        <div class="stack-card">
-          <strong>Backend &amp; Data</strong><br />
-          <span>Python, Node.js, FastAPI/Express, PostgreSQL, Supabase</span>
-        </div>
-        <div class="stack-card">
-          <strong>AI &amp; Agents</strong><br />
-          <span>LLM APIs, RAG Pipelines, Agentic Workflows, Embeddings</span>
-        </div>
-        <div class="stack-card">
-          <strong>Deployment &amp; Dev</strong><br />
-          <span>Git, GitHub, Vercel, Docker, Linux</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" style="background: var(--surface);">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-tag">// WHAT I OFFER</span>
-        <h2 class="section-title">Solutions for <em>teams &amp; clients</em></h2>
-      </div>
-      <div class="services-grid reveal">
-        <div class="service-card">
-          <div class="service-icon"><i class="fas fa-globe"></i></div>
-          <h3>Full-Stack Web Apps</h3>
-          <p>Custom websites, dashboards, and web applications built for clarity, speed, and responsiveness.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon"><i class="fas fa-headset"></i></div>
-          <h3>AI Support &amp; RAG</h3>
-          <p>Knowledge-grounded assistants trained on documentation to answer recurring questions accurately.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon"><i class="fas fa-robot"></i></div>
-          <h3>Workflow Automation</h3>
-          <p>Automated bots, API integrations, and multi-step agent workflows that save manual effort.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon"><i class="fas fa-code-branch"></i></div>
-          <h3>MVP &amp; Feature Delivery</h3>
-          <p>Rapid prototyping, bug fixing, and end-to-end implementation from idea to live deployment.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact-section">
-    <div class="container contact-grid">
-      <div class="reveal">
-        <span class="section-tag">// CONTACT</span>
-        <h2 class="section-title">Let's build something <em>reliable</em></h2>
-        <p class="section-desc">
-          Available for freelance software projects, AI integrations, and full-stack engineering opportunities.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:firomsaahmed51@gmail.com" class="contact-item">
-            <i class="fas fa-envelope"></i> firomsaahmed51@gmail.com
-          </a>
-          <a href="https://t.me/Fira385508" target="_blank" rel="noopener noreferrer" class="contact-item">
-            <i class="fab fa-telegram"></i> Telegram: @Fira385508
-          </a>
-          <a href="tel:+251946004640" class="contact-item">
-            <i class="fas fa-phone-alt"></i> +251 94 600 4640
-          </a>
-          <a href="https://github.com/Firomsa51" target="_blank" rel="noopener noreferrer" class="contact-item">
-            <i class="fab fa-github"></i> github.com/Firomsa51
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <!-- Replace YOUR_FORM_ID below with your real Formspree form ID -->
-        <form class="form-card" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <h3>Project Inquiry</h3>
-          <input type="text" name="name" id="contactName" placeholder="Your name or organization" required />
-          <input type="email" name="email" id="contactEmail" placeholder="Your email address" required />
-          <select name="project_type" id="projectType" required>
-            <option value="">Select project type</option>
-            <option value="Full-Stack Website / Web App">Full-Stack Website / Web App</option>
-            <option value="AI Support Chatbot / RAG">AI Support Chatbot / RAG</option>
-            <option value="AI Agent / Automation">AI Agent / Automation</option>
-            <option value="Bug Fixes / MVP Build">Bug Fixes / MVP Build</option>
-            <option value="Other">Other</option>
-          </select>
-          <textarea name="message" id="contactMsg" rows="4" placeholder="Share your goals, timeline, and key details..." required></textarea>
-          <button type="submit" class="btn-submit" id="submitContact">
-            <i class="fas fa-paper-plane"></i> Send Inquiry
-          </button>
-          <div id="formFeedback" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>Firomsa Ahmed &mdash; Full-Stack &amp; AI Engineer</div>
-      <div>&copy; <span id="yearSpan">2026</span> Firomsa Ahmed</div>
-    </div>
-  </footer>
-
-  <div class="float-buttons">
-    <a href="https://t.me/Fira385508" class="float-icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-      <i class="fab fa-telegram-plane"></i>
-    </a>
-    <a href="tel:+251946004640" class="float-icon phone" aria-label="Call">
-      <i class="fas fa-phone-alt"></i>
-    </a>
+  <div class="mmenu" id="mmenu">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">How it works</a><a href="#contact">Contact</a>
   </div>
+</nav>
 
-  <script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">Available for new projects · Ethiopia &amp; worldwide</span>
+    <h1>AI chatbots, websites and Telegram bots that <em>help your business sell</em>.</h1>
+    <p>I'm Firomsa, a full-stack and AI engineer. I build the tools that answer your customers, take orders and put your business online, in English, Afaan Oromo and Amharic.</p>
+    <div class="cta">
+      <a href="#contact" class="btn btn-p">Get a free quote</a>
+      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="btn btn-g">Try the live chatbot demo</a>
+    </div>
+    <div class="chips">
+      <span class="chip">Working with clients in Ethiopia</span>
+      <span class="chip">Working remotely with clients abroad</span>
+      <span class="chip">Replies within a day</span>
+    </div>
+  </div>
+</header>
 
-  <script>
-    const yearEl = document.getElementById("yearSpan");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
+<section id="services" class="alt">
+  <div class="wrap">
+    <span class="tag">// Services</span>
+    <h2>Three things I do, <em>done well</em></h2>
+    <p class="lead">Pick the one you need. Prices are starting points; the final quote depends on what you need.</p>
+
+    <div class="toggle" role="group" aria-label="Choose currency">
+      <button id="btnEtb" class="on" type="button">I'm in Ethiopia (ETB)</button>
+      <button id="btnUsd" type="button">I'm abroad (USD)</button>
+    </div>
+    <p class="note">Same work, same quality. Only the currency changes.</p>
+
+    <div class="grid3">
+      <article class="card">
+        <div class="ico">🤖</div>
+        <h3>AI chatbot for your business</h3>
+        <p>A chatbot trained on your own documents and FAQs that answers customers 24/7 on your website.</p>
+        <ul>
+          <li>Trained on your products, prices and policies</li>
+          <li>Added to your website with one line of code</li>
+          <li>Dashboard to see what customers ask</li>
+        </ul>
+        <div class="price"><span data-etb="from 20,000 ETB" data-usd="from $250">from 20,000 ETB</span></div>
+        <small class="note">Built on my SmartSupport AI platform</small>
+      </article>
+
+      <article class="card">
+        <div class="ico">🌐</div>
+        <h3>Business website</h3>
+        <p>A fast, mobile-friendly website that shows your business properly and makes it easy to contact you.</p>
+        <ul>
+          <li>Landing page or multi-page company site</li>
+          <li>Works on any phone, loads quickly</li>
+          <li>Telegram, phone and map buttons built in</li>
+          <li>Afaan Oromo, Amharic or English versions</li>
+        </ul>
+        <div class="price"><span data-etb="from 12,000 ETB" data-usd="from $150">from 12,000 ETB</span></div>
+        <small class="note">Domain and hosting guidance included</small>
+      </article>
+
+      <article class="card">
+        <div class="ico">✈️</div>
+        <h3>Telegram bot</h3>
+        <p>A bot that takes orders, answers common questions and notifies you, right inside Telegram where your customers already are.</p>
+        <ul>
+          <li>Orders, bookings, FAQs, price lists</li>
+          <li>Instant notification to you when someone orders</li>
+          <li>Multi-language: English, Afaan Oromo, Amharic</li>
+          <li>AI replies if you want them</li>
+        </ul>
+        <div class="price"><span data-etb="from 8,000 ETB" data-usd="from $100">from 8,000 ETB</span></div>
+        <small class="note">Example: the Hanif Printing bot below</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <span class="tag">// Where I work</span>
+    <h2>In Ethiopia <em>and</em> abroad</h2>
+    <div class="grid2">
+      <article class="card market">
+        <h3>🇪🇹 Clients in Ethiopia</h3>
+        <ul>
+          <li>Talk with me in Afaan Oromo, Amharic or English</li>
+          <li>Prices in ETB</li>
+          <li>Shops, printing services, clinics, schools, small companies</li>
+          <li>Bots and websites that fit how local customers really buy</li>
+        </ul>
+      </article>
+      <article class="card market">
+        <h3>🌍 Clients abroad</h3>
+        <ul>
+          <li>100% remote, clear English communication</li>
+          <li>Prices in USD, work split into milestones</li>
+          <li>Startups and small businesses that need an AI chatbot or MVP</li>
+          <li>Regular progress updates, you see the work as it grows</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="alt">
+  <div class="wrap">
+    <span class="tag">// Work</span>
+    <h2>Things I've <em>actually built</em></h2>
+    <p class="lead">Every project below has code you can read on GitHub.</p>
+    <div class="grid2">
+      <article class="card">
+        <h3>SmartSupport AI</h3>
+        <p>A platform where a business uploads its documents and gets a chatbot that answers customers from them. Multi-tenant, with auth, a dashboard and an embeddable widget.</p>
+        <div class="tags"><span>React</span><span>Express</span><span>PostgreSQL + pgvector</span><span>RAG</span><span>OpenAI</span></div>
+        <div class="links-row">
+          <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
+          <a href="https://github.com/Firomsa51/SmartSupport-AI" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Hanif Printing: bot + website</h3>
+        <p>A printing service on Telegram that works in English, Afaan Oromo and Amharic. Customers send files and order details, and the owner gets notified. Paired with an installable website (PWA).</p>
+        <div class="tags"><span>Python</span><span>Telegram Bot</span><span>Next.js PWA</span></div>
+        <div class="links-row">
+          <a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>AI freelance workflow</h3>
+        <p>A team of AI agents that finds freelance jobs, scores them, and writes tailored proposals. A person reviews everything on a secure dashboard before anything is sent.</p>
+        <div class="tags"><span>CrewAI</span><span>Groq</span><span>Flask</span><span>Human-in-the-loop</span></div>
+        <div class="links-row">
+          <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>AI secretary for Telegram <small class="note">(in progress)</small></h3>
+        <p>A personal assistant that connects to your Telegram account, remembers context and helps you reply. Built phase by phase, with swappable AI providers.</p>
+        <div class="tags"><span>FastAPI</span><span>Telethon</span><span>SQLAlchemy</span><span>OpenAI / Groq</span></div>
+        <div class="links-row">
+          <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.4rem">💬 The chat bubble at the bottom of this page is a live SmartSupport AI chatbot. Try asking it something.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <span class="tag">// How it works</span>
+    <h2>Simple, <em>no surprises</em></h2>
+    <div class="steps">
+      <div class="step"><h3>Tell me what you need</h3><p>Message me on Telegram or fill in the form. We talk about your business, your customers and your budget.</p></div>
+      <div class="step"><h3>Clear quote, then I build</h3><p>You get a price and a delivery time before we start. I share progress while I work so you can say what to change.</p></div>
+      <div class="step"><h3>Launch and support</h3><p>I put it live, show you how to use it, and stay available for fixes after launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <span class="tag">// Contact</span>
+    <h2>Let's talk about <em>your project</em></h2>
+    <p class="lead">Telegram is the fastest way to reach me.</p>
+    <div class="contact-grid">
+      <div class="clist">
+        <a class="citem" href="https://t.me/Fira385508" target="_blank" rel="noopener">✈️ Telegram: @Fira385508 <small class="note">(fastest)</small></a>
+        <a class="citem" href="mailto:firomsaahmed51@gmail.com">✉️ firomsaahmed51@gmail.com</a>
+        <a class="citem" href="tel:+251946004640">📞 +251 94 600 4640</a>
+        <a class="citem" href="https://github.com/Firomsa51" target="_blank" rel="noopener">🐙 github.com/Firomsa51</a>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="name">Your name or business</label>
+        <input id="name" required autocomplete="name">
+        <label for="need">What do you need?</label>
+        <select id="need">
+          <option>AI chatbot for my business</option>
+          <option>Business website</option>
+          <option>Telegram bot</option>
+          <option>Not sure yet</option>
+        </select>
+        <label for="where">Where are you based?</label>
+        <select id="where">
+          <option>Ethiopia</option>
+          <option>Outside Ethiopia</option>
+        </select>
+        <label for="msg">Tell me a little about your idea</label>
+        <textarea id="msg" rows="4" placeholder="What does your business do? What should the project help with?"></textarea>
+        <div class="fbtns">
+          <button type="submit" class="btn btn-p" data-via="tg">Send on Telegram</button>
+          <button type="submit" class="btn btn-g" data-via="mail">Send by email</button>
+        </div>
+        <p class="note" id="hint" style="margin-top:.8rem" aria-live="polite">This opens Telegram or your email app with your message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Firomsa Ahmed · AI &amp; full-stack developer</span>
+    <span>© <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<!-- Live SmartSupport AI chatbot -->
+<script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
+
+<script>
+  // Mobile menu
+  var burger = document.getElementById('burger'), mmenu = document.getElementById('mmenu');
+  burger.addEventListener('click', function(){
+    var open = mmenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mmenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mmenu.classList.remove('open'); }); });
+
+  // Currency toggle (edit the prices in the data-etb / data-usd attributes above)
+  var btnEtb = document.getElementById('btnEtb'), btnUsd = document.getElementById('btnUsd');
+  function setCur(cur){
+    document.querySelectorAll('[data-etb]').forEach(function(el){ el.textContent = el.getAttribute('data-' + cur); });
+    btnEtb.classList.toggle('on', cur === 'etb');
+    btnUsd.classList.toggle('on', cur === 'usd');
+    try { localStorage.setItem('cur', cur); } catch(e){}
+  }
+  btnEtb.addEventListener('click', function(){ setCur('etb'); });
+  btnUsd.addEventListener('click', function(){ setCur('usd'); });
+  var saved = 'etb';
+  try { saved = localStorage.getItem('cur') || ''; } catch(e){}
+  if (!saved) {
+    // guess from the visitor's timezone: Ethiopia = ETB, everyone else = USD
+    try { saved = (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Addis_Ababa') ? 'etb' : 'usd'; } catch(e){ saved = 'etb'; }
+  }
+  setCur(saved);
+
+  // Contact form: no backend needed. It builds the message and opens Telegram or email.
+  var form = document.getElementById('form'), hint = document.getElementById('hint'), via = 'tg';
+  form.querySelectorAll('button[type=submit]').forEach(function(b){ b.addEventListener('click', function(){ via = b.getAttribute('data-via'); }); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    if (!name) { hint.textContent = 'Please enter your name first.'; document.getElementById('name').focus(); return; }
+    var text = 'Hello Firomsa, I am ' + name + '.\n' +
+      'I need: ' + document.getElementById('need').value + '\n' +
+      'Based in: ' + document.getElementById('where').value + '\n\n' +
+      document.getElementById('msg').value.trim();
+    if (via === 'mail') {
+      location.href = 'mailto:firomsaahmed51@gmail.com?subject=' + encodeURIComponent('Project request from ' + name) + '&body=' + encodeURIComponent(text);
+    } else {
+      window.open('https://t.me/Fira385508?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
+    hint.textContent = 'Thank you! If nothing opened, message me directly: @Fira385508 on Telegram.';
+  });
 
-    const hamburgerBtn = document.getElementById("hamburgerBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    if (hamburgerBtn && mobileMenu) {
-      hamburgerBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("open");
-      });
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => mobileMenu.classList.remove("open"));
-      });
-    }
-
-    const assistantKB = {
-      smartsupport:
-        "SmartSupport AI is an AI support web platform built to index knowledge documents, configure assistants, and embed support chat into websites.",
-      hanifprinting:
-        "Hanif Printing is a web app and PWA built for a printing and design business in Harar, featuring quote requests, WhatsApp integration, and a trilingual Telegram bot.",
-      webdev:
-        "I build full-stack web applications, responsive business websites, and backend APIs using modern frontend and backend tools.",
-      stack:
-        "Core stack: React, Next.js, TypeScript, Tailwind, Python, Node.js, PostgreSQL, Supabase, LLM/RAG workflows, and Vercel.",
-      contact:
-        "Reach out via email (firomsaahmed51@gmail.com), Telegram (@Fira385508), phone (+251 94 600 4640), or the inquiry form below.",
-    };
-
-    function getAssistantReply(rawMessage) {
-      const msg = rawMessage.toLowerCase();
-      if (msg.includes("hanif") || msg.includes("printing")) {
-        return assistantKB.hanifprinting;
-      }
-      if (msg.includes("smartsupport") || msg.includes("rag") || msg.includes("chatbot")) {
-        return assistantKB.smartsupport;
-      }
-      if (msg.includes("web") || msg.includes("site") || msg.includes("full-stack") || msg.includes("fullstack") || msg.includes("app")) {
-        return assistantKB.webdev;
-      }
-      if (msg.includes("stack") || msg.includes("tech") || msg.includes("python") || msg.includes("react")) {
-        return assistantKB.stack;
-      }
-      if (msg.includes("contact") || msg.includes("email") || msg.includes("telegram") || msg.includes("phone") || msg.includes("hire")) {
-        return assistantKB.contact;
-      }
-      return "I can answer questions about SmartSupport AI, Hanif Printing, custom web development, my tech stack, or how to contact Firomsa.";
-    }
-
-    const chatMessages = document.getElementById("chatMessages");
-    const chatInput = document.getElementById("chatInput");
-    const chatSend = document.getElementById("chatSend");
-    const quickRow = document.getElementById("quickRow");
-
-    function appendMessage(text, sender) {
-      if (!chatMessages) return;
-      const wrapper = document.createElement("div");
-      wrapper.className = sender === "user" ? "message user" : "message";
-
-      const bubble = document.createElement("div");
-      bubble.className = "msg-bubble";
-      bubble.textContent = text;
-
-      wrapper.appendChild(bubble);
-      chatMessages.appendChild(wrapper);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function sendChatMessage(text) {
-      const trimmed = text.trim();
-      if (!trimmed) return;
-      appendMessage(trimmed, "user");
-      const reply = getAssistantReply(trimmed);
-      setTimeout(() => appendMessage(reply, "bot"), 180);
-    }
-
-    if (chatSend && chatInput) {
-      chatSend.addEventListener("click", () => {
-        sendChatMessage(chatInput.value);
-        chatInput.value = "";
-        chatInput.focus();
-      });
-
-      chatInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          sendChatMessage(chatInput.value);
-          chatInput.value = "";
-        }
-      });
-    }
-
-    if (quickRow) {
-      quickRow.querySelectorAll(".quick-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const q = chip.getAttribute("data-q") || chip.textContent || "";
-          sendChatMessage(q);
-        });
-      });
-    }
-
-    const contactForm = document.getElementById("contactForm");
-    const formFeedback = document.getElementById("formFeedback");
-
-    if (contactForm && formFeedback) {
-      contactForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (contactForm.action.includes("YOUR_FORM_ID")) {
-          formFeedback.textContent =
-            "Set your Formspree endpoint URL in the form action attribute to enable live submissions.";
-          return;
-        }
-
-        formFeedback.textContent = "Sending inquiry...";
-        try {
-          const response = await fetch(contactForm.action, {
-            method: contactForm.method,
-            body: new FormData(contactForm),
-            headers: { Accept: "application/json" },
-          });
-          if (response.ok) {
-            contactForm.reset();
-            formFeedback.textContent = "Inquiry sent. Thank you for reaching out.";
-          } else {
-            formFeedback.textContent = "Unable to send inquiry right now. Please try again or use Telegram.";
-          }
-        } catch {
-          formFeedback.textContent = "Network error. Please try again or contact via Telegram.";
-        }
-      });
-    }
-  </script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
