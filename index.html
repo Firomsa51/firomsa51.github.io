@@ -1,429 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots</title>
-  <meta name="description" content="I build AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad. English, Afaan Oromo and Amharic.">
-  <link rel="canonical" href="https://firomsa.me/">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://firomsa.me/">
-  <meta property="og:title" content="Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots">
-  <meta property="og:description" content="AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad.">
-  <meta property="og:image" content="https://firomsa.me/images/og-card.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://firomsa.me/images/og-card.jpg">
-  <meta name="theme-color" content="#050b16">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Firomsa Ahmed","url":"https://firomsa.me/","image":"https://firomsa.me/images/firomsa.webp","jobTitle":"Full-Stack & AI Engineer","email":"mailto:firomsaahmed51@gmail.com","sameAs":["https://github.com/Firomsa51","https://t.me/Fira385508"],"knowsLanguage":["en","om","am"]}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    :root{
-      --bg:#050b16;--surface:#0a1220;--card:#0e1829;--border:rgba(120,170,255,.12);
-      --text:#eaf1ff;--muted:#93a7c6;--accent:#4aa3ff;--accent2:#2ceaa3;
-      --serif:'DM Serif Display',serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
-    }
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(100% - 32px,1120px);margin:0 auto}
-    section{padding:84px 0}
-    .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem;display:block}
-    h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;margin-bottom:.8rem}
-    h2 em{color:var(--accent)}
-    .lead{color:var(--muted);max-width:640px}
-
-    nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,11,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-    .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-    .logo{font-family:var(--serif);font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
-    .logo img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
-    .links{display:flex;gap:1.8rem;align-items:center;list-style:none;font-size:.9rem;color:var(--muted)}
-    .links a:hover{color:var(--text)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
-    .btn-p{background:var(--accent);color:#04101f}
-    .btn-p:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .btn-g{border-color:var(--border);color:var(--text);background:rgba(255,255,255,.02)}
-    .btn-g:hover{border-color:var(--accent);color:var(--accent)}
-    .btn-sm{padding:.5rem 1.1rem;font-size:.85rem}
-    .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
-    .mmenu{display:none;flex-direction:column;gap:1rem;padding:1.2rem 16px 1.5rem;background:var(--surface);border-bottom:1px solid var(--border)}
-    .mmenu.open{display:flex}
-
-    .hero{padding:140px 0 90px;position:relative}
-    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 15% 20%,rgba(74,163,255,.14),transparent 70%),radial-gradient(40% 40% at 90% 60%,rgba(44,234,163,.07),transparent 70%);pointer-events:none}
-    .hero-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:48px;align-items:center;position:relative}
-    .hero-photo{justify-self:center;position:relative}
-    .hero-photo img{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:cover;object-position:center 20%;border-radius:28px;border:1px solid var(--border);box-shadow:0 0 0 8px rgba(74,163,255,.06),0 30px 80px rgba(74,163,255,.18)}
-    .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(5,11,22,.82);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:999px;padding:.35rem .9rem;font-size:.8rem;color:var(--text)}
-    .hero-photo figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent2);margin-right:.5rem}
-    .badge{display:inline-block;font-family:var(--mono);font-size:.72rem;color:var(--accent2);border:1px solid rgba(44,234,163,.3);border-radius:999px;padding:.3rem .9rem;margin-bottom:1.4rem}
-    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.08;margin-bottom:1.2rem}
-    .hero h1 em{color:var(--accent)}
-    .hero p{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:2rem}
-    .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.2rem}
-    .chips{display:flex;flex-wrap:wrap;gap:.6rem}
-    .chip{font-size:.8rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.3rem .85rem}
-
-    .toggle{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:4px;margin:1.4rem 0 .4rem;background:var(--card)}
-    .toggle button{background:none;border:0;color:var(--muted);padding:.5rem 1.2rem;border-radius:999px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
-    .toggle button.on{background:var(--accent);color:#04101f}
-    .note{font-size:.82rem;color:var(--muted)}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:1.6rem}
-    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:1.6rem}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;transition:.25s}
-    .card:hover{border-color:rgba(74,163,255,.4);transform:translateY(-3px)}
-    .ico{font-size:1.8rem;margin-bottom:.8rem}
-    .card h3{font-size:1.2rem;margin-bottom:.5rem}
-    .card p{color:var(--muted);font-size:.93rem}
-    .card ul{list-style:none;margin:1rem 0;color:var(--muted);font-size:.9rem;flex:1}
-    .card li{padding-left:1.3rem;position:relative;margin-bottom:.4rem}
-    .card li::before{content:"✓";position:absolute;left:0;color:var(--accent2)}
-    .price{font-family:var(--serif);font-size:1.7rem;margin-top:.4rem}
-    .alt{background:var(--surface)}
-    .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0}
-    .tags span{font-family:var(--mono);font-size:.68rem;color:var(--accent);background:rgba(74,163,255,.08);border-radius:999px;padding:.2rem .65rem}
-    .links-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem;font-size:.9rem;font-weight:600;color:var(--accent)}
-    .links-row a:hover{text-decoration:underline}
-    .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:1.6rem}
-    .step{counter-increment:s;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem}
-    .step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(74,163,255,.12);color:var(--accent);font-weight:700;margin-bottom:.9rem}
-    .step h3{margin-bottom:.4rem;font-size:1.05rem}
-    .step p{color:var(--muted);font-size:.92rem}
-    .market h3{display:flex;align-items:center;gap:.6rem}
-
-    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-    .about-grid img{display:block;width:100%;border-radius:22px;border:1px solid var(--border);aspect-ratio:4/3;object-fit:cover}
-    .facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
-
-    .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;margin-top:1.6rem}
-    .clist{display:flex;flex-direction:column;gap:.8rem}
-    .citem{display:flex;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;font-size:.95rem;overflow-wrap:anywhere}
-    .citem:hover{border-color:var(--accent)}
-    form{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.6rem}
-    label{display:block;font-size:.82rem;color:var(--muted);margin:.9rem 0 .35rem}
-    label:first-of-type{margin-top:0}
-    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:.75rem .9rem;font:inherit;font-size:.95rem}
-    input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .fbtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
-    .fbtns .btn{flex:1;min-width:150px}
-    footer{border-top:1px solid var(--border);padding:1.6rem 0;color:var(--muted);font-size:.85rem}
-    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
-
-    @media (max-width:860px){
-      .links,.nav-cta{display:none}.burger{display:block}
-      .grid3,.grid2,.steps,.contact-grid,.about-grid{grid-template-columns:1fr}
-      section{padding:64px 0}
-      .hero{padding:110px 0 64px}
-      .hero-grid{grid-template-columns:1fr;gap:28px}
-      .hero-photo{order:-1;justify-self:start}
-      .hero-photo img{width:120px;border-radius:50%}
-      .hero-photo figcaption{display:none}
-    }
-    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firomsa Ahmed | AI & Full-Stack Engineer for Global Teams</title>
+<meta name="description" content="I design and ship production AI systems: RAG chatbots, agentic workflows and full-stack products for companies worldwide. Remote, English-first.">
+<link rel="canonical" href="https://firomsa.me/">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://firomsa.me/">
+<meta property="og:title" content="Firomsa Ahmed | AI & Full-Stack Engineer for Global Teams">
+<meta property="og:description" content="Production AI systems, RAG chatbots and full-stack products for companies worldwide.">
+<meta property="og:image" content="https://firomsa.me/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://firomsa.me/og-card.jpg">
+<meta name="theme-color" content="#07090f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Firomsa Ahmed","url":"https://firomsa.me/","image":"https://firomsa.me/firomsa.webp","jobTitle":"AI & Full-Stack Engineer","email":"mailto:firomsaahmed51@gmail.com","sameAs":["https://github.com/Firomsa51","https://t.me/Fira385508"],"knowsLanguage":["en","om","am"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#07090f;--s1:#0c1019;--s2:#121826;--line:rgba(160,175,220,.13);--tx:#eef0f6;--mu:#96a0b8;--ac:#8ea2ff;--wm:#ffb86b;--ok:#5be3b0;
+--se:'Fraunces',Georgia,serif;--sa:'Inter',system-ui,sans-serif;--mo:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sa);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(100% - 40px,1160px);margin:0 auto}
+section{padding:96px 0}
+.k{font-family:var(--mo);font-size:.75rem;color:var(--mu);margin-bottom:.9rem;display:block}
+h2{font-family:var(--se);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:1rem;max-width:780px}
+h2 i{color:var(--ac)}
+.ld{color:var(--mu);max-width:620px;font-size:1.05rem}
+.mo{font-family:var(--mo)}
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,9,15,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.ni{display:flex;align-items:center;justify-content:space-between;height:66px}
+.lg{display:flex;align-items:center;gap:.7rem;font-family:var(--se);font-size:1.25rem}
+.lg img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.lk{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;color:var(--mu)}
+.lk a:hover{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.bp{background:var(--tx);color:#07090f}.bp:hover{background:var(--ac)}
+.bg{border-color:var(--line);background:rgba(255,255,255,.03)}.bg:hover{border-color:var(--ac)}
+.bs{padding:.5rem 1.1rem;font-size:.85rem}
+.bu{display:none;background:none;border:0;color:var(--tx);font-size:1.6rem;cursor:pointer}
+.mm{display:none;flex-direction:column;gap:1rem;padding:1.2rem 20px 1.5rem;background:var(--s1);border-bottom:1px solid var(--line)}
+.mm.o{display:flex}
+.hero{padding:140px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 80% 30%,rgba(142,162,255,.16),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px;-webkit-mask:linear-gradient(#000 20%,transparent 85%);mask:linear-gradient(#000 20%,transparent 85%);opacity:.7;pointer-events:none}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+.st{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mo);font-size:.75rem;color:var(--mu);margin-bottom:1.6rem}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,227,176,.15)}
+.hero h1{font-family:var(--se);font-weight:400;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:1.4rem}
+.hero h1 i{color:var(--ac)}
+.hero .ld{margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.4rem}
+.me{display:flex;align-items:center;gap:1rem;color:var(--mu);font-size:.88rem}
+.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid var(--line)}
+.me b{color:var(--tx);display:block;font-weight:600}
+.dm{background:var(--s1);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(142,162,255,.04);overflow:hidden}
+.dh{display:flex;justify-content:space-between;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-family:var(--mo);font-size:.72rem;color:var(--mu)}
+.db{padding:1.2rem;min-height:330px;display:flex;flex-direction:column;gap:.8rem;font-size:.9rem}
+.m{max-width:88%;padding:.7rem .95rem;border-radius:14px;opacity:0;transform:translateY(6px);transition:.35s}
+.m.on{opacity:1;transform:none}
+.mu_{align-self:flex-end;background:var(--ac);color:#07090f;border-bottom-right-radius:4px}
+.mb{background:var(--s2);border-bottom-left-radius:4px}
+.tr{font-family:var(--mo);font-size:.7rem;color:var(--mu);border-left:2px solid var(--wm);padding-left:.7rem}
+.src{display:inline-block;font-family:var(--mo);font-size:.68rem;color:var(--ok);border:1px solid rgba(91,227,176,.3);border-radius:6px;padding:.1rem .5rem;margin:.5rem .3rem 0 0}
+.dn{padding:.7rem 1.1rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--mu)}
+.dn a{color:var(--ac)}
+.tk{border-block:1px solid var(--line);padding:1.3rem 0;background:var(--s1)}
+.tki{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:space-between;font-family:var(--mo);font-size:.78rem;color:var(--mu)}
+.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:2.4rem}
+.c{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:1.7rem;transition:border-color .2s}
+.c:hover{border-color:rgba(142,162,255,.45)}
+.c h3{font-family:var(--se);font-weight:400;font-size:1.45rem;line-height:1.2;margin-bottom:.6rem}
+.c p{color:var(--mu);font-size:.95rem}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tg span{font-family:var(--mo);font-size:.7rem;color:var(--ac);border:1px solid rgba(142,162,255,.25);border-radius:6px;padding:.15rem .55rem}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:2rem}
+.cs h3{font-family:var(--mo);font-weight:500;font-size:.78rem;color:var(--wm);margin:1.4rem 0 .4rem}
+.cs h3:first-child{margin-top:0}
+.cs p{color:var(--mu)}
+.fl{display:flex;flex-direction:column;gap:0;margin-top:1.6rem}
+.fn{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.9rem 1.1rem;background:var(--bg);border:1px solid var(--line);font-size:.9rem;position:relative}
+.fn+.fn{margin-top:-1px}
+.fn:first-child{border-radius:12px 12px 0 0}.fn:last-child{border-radius:0 0 12px 12px}
+.fn b{font-family:var(--mo);font-weight:500;font-size:.78rem;color:var(--ac)}
+.fn span{color:var(--mu)}
+.lr{display:flex;gap:1.2rem;margin-top:1.8rem;font-weight:600;font-size:.92rem}
+.lr a{color:var(--ac)}.lr a:hover{text-decoration:underline}
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2.4rem}
+.pj .c h3{font-size:1.25rem}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.4rem}
+.pr .c{padding:1.5rem}
+.pr b{font-family:var(--mo);font-weight:500;font-size:.8rem;color:var(--wm)}
+.pr h3{font-size:1.2rem;margin:.5rem 0}
+.tgl{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:1.6rem 0 0;background:var(--s2)}
+.tgl button{background:none;border:0;color:var(--mu);padding:.45rem 1.1rem;border-radius:8px;font:600 .85rem var(--sa);cursor:pointer}
+.tgl button.on{background:var(--tx);color:#07090f}
+.pc{font-family:var(--se);font-size:1.6rem;margin-top:.8rem}
+.nt{font-size:.8rem;color:var(--mu)}
+.cg{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;margin-top:2rem}
+.cl{display:flex;flex-direction:column;gap:.8rem}
+.ci{display:flex;gap:.9rem;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.95rem;overflow-wrap:anywhere}
+.ci:hover{border-color:var(--ac)}
+form{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:1.7rem}
+label{display:block;font-size:.82rem;color:var(--mu);margin:.9rem 0 .35rem}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;font:inherit;font-size:.95rem}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fb{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}.fb .b{flex:1;min-width:150px}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--mu);font-size:.85rem}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:900px){
+.lk,.nc{display:none}.bu{display:block}
+.hg,.cs,.cg,.pj{grid-template-columns:1fr}
+.pr{grid-template-columns:1fr 1fr}
+.bn{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}
+section{padding:68px 0}.hero{padding:112px 0 60px}
+.fn{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:520px){.pr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<nav><div class="w ni">
+<a href="#top" class="lg"><img src="favicon.png" alt="" width="34" height="34">Firomsa Ahmed</a>
+<ul class="lk"><li><a href="#capabilities">Capabilities</a></li><li><a href="#case">Case study</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">Approach</a></li><li><a href="#contact">Contact</a></li></ul>
+<a href="#contact" class="b bp bs nc">Start a project</a>
+<button class="bu" id="bu" aria-label="Open menu" aria-expanded="false">☰</button></div>
+<div class="mm" id="mm"><a href="#capabilities">Capabilities</a><a href="#case">Case study</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div></nav>
 
-<nav>
-  <div class="wrap nav-in">
-    <a href="#top" class="logo"><img src="images/favicon.png" alt="" width="32" height="32">Firomsa Ahmed</a>
-    <ul class="links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#process">How it works</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="btn btn-p btn-sm nav-cta">Get a quote</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
-  </div>
-  <div class="mmenu" id="mmenu">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a>
-  </div>
-</nav>
+<header class="hero" id="top"><div class="w hg">
+<div>
+<span class="st">Open for projects · Remote · Worldwide</span>
+<h1>I build AI systems that <i>work in production</i>, not just in demos.</h1>
+<p class="ld">Full-stack and AI engineer. I design retrieval-based chatbots, agentic workflows and web products for companies that need them reliable, measurable and easy to maintain.</p>
+<div class="cta"><a href="#contact" class="b bp">Start a project</a><a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="b bg">Try the live product</a></div>
+<div class="me"><img src="firomsa.webp" alt="Firomsa Ahmed" width="56" height="56" fetchpriority="high"><div><b>Firomsa Ahmed</b>AI &amp; Full-Stack Engineer · UTC+3 · English, Afaan Oromo, Amharic</div></div>
+</div>
+<div class="dm" aria-label="Illustration of a document-grounded chatbot answering a question">
+<div class="dh"><span>support-assistant</span><span>grounded in your docs</span></div>
+<div class="db" id="db">
+<div class="m mu_" data-s>Can I return an opened item after 30 days?</div>
+<div class="m tr" data-s>retrieve("return policy") → 3 passages · top score 0.91</div>
+<div class="m mb" data-s>Opened items can be returned within 45 days if the original packaging is included. After that, store credit only.<br><span class="src">returns.pdf · p.2</span><span class="src">faq.md · §4</span></div>
+</div>
+<div class="dn">Illustration. <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Open the real one</a></div>
+</div></div></header>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <span class="badge">Available for new projects · Ethiopia &amp; worldwide</span>
-      <h1>AI chatbots, websites and Telegram bots that <em>help your business sell</em>.</h1>
-      <p>I'm Firomsa, a full-stack and AI engineer. I build the tools that answer your customers, take orders and put your business online, in English, Afaan Oromo and Amharic.</p>
-      <div class="cta">
-        <a href="#contact" class="btn btn-p">Get a free quote</a>
-        <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="btn btn-g">Try the live chatbot demo</a>
-      </div>
-      <div class="chips">
-        <span class="chip">Working with clients in Ethiopia</span>
-        <span class="chip">Working remotely with clients abroad</span>
-        <span class="chip">Replies within a day</span>
-      </div>
-    </div>
-    <figure class="hero-photo">
-      <img src="images/firomsa.webp" alt="Firomsa Ahmed, full-stack and AI engineer" width="400" height="400" fetchpriority="high">
-      <figcaption>Firomsa Ahmed · Ethiopia (UTC+3)</figcaption>
-    </figure>
-  </div>
-</header>
+<div class="tk"><div class="w tki"><span>React · Next.js · TypeScript</span><span>Python · FastAPI · Flask</span><span>PostgreSQL · pgvector</span><span>RAG · Agents · LLM APIs</span><span>Docker · Vercel · Linux</span></div></div>
 
-<section id="services" class="alt">
-  <div class="wrap">
-    <span class="tag">// Services</span>
-    <h2>Three things I do, <em>done well</em></h2>
-    <p class="lead">Pick the one you need. Prices are starting points; the final quote depends on what you need.</p>
+<section id="capabilities"><div class="w">
+<span class="k">/capabilities</span>
+<h2>What I can take <i>from idea to live</i></h2>
+<div class="bn">
+<article class="c s4"><h3>Retrieval-grounded AI assistants</h3><p>Chatbots that answer from a company's own documents and cite the source, so answers can be checked. Ingestion, chunking, embeddings, retrieval, evaluation and an embeddable widget.</p><div class="tg"><span>RAG</span><span>pgvector</span><span>Embeddings</span><span>OpenAI</span><span>Groq</span></div></article>
+<article class="c s2"><h3>Agentic workflows</h3><p>Multi-step agents with a human approval step before anything is sent.</p><div class="tg"><span>CrewAI</span><span>Human-in-the-loop</span></div></article>
+<article class="c s2"><h3>Full-stack products</h3><p>Multi-tenant apps with auth, dashboards and clean APIs.</p><div class="tg"><span>Next.js</span><span>Express</span><span>Clerk</span></div></article>
+<article class="c s4"><h3>Messaging bots and automation</h3><p>Telegram bots that take orders, route requests and notify teams, in several languages. Integrations with the tools a business already uses.</p><div class="tg"><span>Telegram</span><span>Python</span><span>Webhooks</span><span>PWA</span></div></article>
+</div></div></section>
 
-    <div class="toggle" role="group" aria-label="Choose currency">
-      <button id="btnEtb" class="on" type="button">I'm in Ethiopia (ETB)</button>
-      <button id="btnUsd" type="button">I'm abroad (USD)</button>
-    </div>
-    <p class="note">Same work, same quality. Only the currency changes.</p>
+<section id="case" class="alt"><div class="w">
+<span class="k">/case-study</span>
+<h2>SmartSupport AI: <i>a multi-tenant chatbot platform</i></h2>
+<div class="cs">
+<div>
+<h3>PROBLEM</h3><p>Small and mid-size businesses answer the same customer questions all day, and generic chatbots invent answers.</p>
+<h3>SOLUTION</h3><p>A platform where each business uploads its documents, configures an assistant and embeds it on its site. Answers come only from that business's content, with sources shown. Each tenant's data is isolated.</p>
+<h3>STACK</h3><p>React, Express, PostgreSQL with pgvector, OpenAI, Clerk for auth, deployed on Vercel.</p>
+<div class="lr"><a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/Firomsa51/SmartSupport-AI" target="_blank" rel="noopener">Source code →</a></div>
+</div>
+<div><span class="k">/request flow</span>
+<div class="fl">
+<div class="fn"><b>1 Ingest</b><span>Documents are parsed and split into chunks</span></div>
+<div class="fn"><b>2 Embed</b><span>Chunks become vectors, stored per tenant</span></div>
+<div class="fn"><b>3 Retrieve</b><span>Similarity search finds the relevant passages</span></div>
+<div class="fn"><b>4 Generate</b><span>The model answers using only those passages</span></div>
+<div class="fn"><b>5 Deliver</b><span>Answer and sources appear in the embedded widget</span></div>
+</div></div></div></div></section>
 
-    <div class="grid3">
-      <article class="card">
-        <div class="ico">🤖</div>
-        <h3>AI chatbot for your business</h3>
-        <p>A chatbot trained on your own documents and FAQs that answers customers 24/7 on your website.</p>
-        <ul>
-          <li>Trained on your products, prices and policies</li>
-          <li>Added to your website with one line of code</li>
-          <li>Dashboard to see what customers ask</li>
-        </ul>
-        <div class="price"><span data-etb="from 20,000 ETB" data-usd="from $250">from 20,000 ETB</span></div>
-        <small class="note">Built on my SmartSupport AI platform</small>
-      </article>
+<section id="projects"><div class="w">
+<span class="k">/projects</span>
+<h2>More work, <i>with code you can read</i></h2>
+<div class="pj">
+<article class="c"><h3>Hanif Printing</h3><p>Installable website plus a trilingual Telegram ordering bot for a printing business. Owner is notified for every order.</p><div class="tg"><span>Next.js PWA</span><span>Python</span></div><div class="lr"><a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="c"><h3>AI freelance workflow</h3><p>Agents find jobs, score them and draft proposals. A person approves everything from a secure dashboard.</p><div class="tg"><span>CrewAI</span><span>Groq</span><span>Flask</span></div><div class="lr"><a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener">Code →</a></div></article>
+<article class="c"><h3>AI secretary for Telegram</h3><p>Assistant that connects to a Telegram account, keeps context and helps draft replies, with swappable AI providers. In progress.</p><div class="tg"><span>FastAPI</span><span>Telethon</span><span>SQLAlchemy</span></div><div class="lr"><a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener">Code →</a></div></article>
+</div></div></section>
 
-      <article class="card">
-        <div class="ico">🌐</div>
-        <h3>Business website</h3>
-        <p>A fast, mobile-friendly website that shows your business properly and makes it easy to contact you.</p>
-        <ul>
-          <li>Landing page or multi-page company site</li>
-          <li>Works on any phone, loads quickly</li>
-          <li>Telegram, phone and map buttons built in</li>
-          <li>Afaan Oromo, Amharic or English versions</li>
-        </ul>
-        <div class="price"><span data-etb="from 12,000 ETB" data-usd="from $150">from 12,000 ETB</span></div>
-        <small class="note">Domain and hosting guidance included</small>
-      </article>
+<section id="approach" class="alt"><div class="w">
+<span class="k">/approach</span>
+<h2>How I work with <i>teams abroad</i></h2>
+<div class="pr">
+<article class="c"><b>01</b><h3>Scope first</h3><p>We agree on outcomes, constraints and a fixed first milestone before I write code.</p></article>
+<article class="c"><b>02</b><h3>Milestones</h3><p>Work is delivered in small, reviewable steps with a working build at each one.</p></article>
+<article class="c"><b>03</b><h3>Clear communication</h3><p>Written updates in English, async by default, with overlap hours that suit your timezone.</p></article>
+<article class="c"><b>04</b><h3>You own the code</h3><p>Clean repository, documented setup and a handover session at the end.</p></article>
+</div>
+<span class="k" style="margin-top:3rem">/starting points</span>
+<div class="tgl" role="group" aria-label="Currency"><button id="e" class="on" type="button">ETB</button><button id="u" type="button">USD</button></div>
+<div class="pr" style="grid-template-columns:repeat(3,1fr)">
+<article class="c"><h3>Telegram bot</h3><p>Orders, bookings, FAQs, notifications.</p><div class="pc"><span data-etb="from 8,000 ETB" data-usd="from $100">from 8,000 ETB</span></div></article>
+<article class="c"><h3>Business website</h3><p>Fast, multilingual, mobile-first.</p><div class="pc"><span data-etb="from 12,000 ETB" data-usd="from $150">from 12,000 ETB</span></div></article>
+<article class="c"><h3>AI chatbot</h3><p>Trained on your documents, embeddable.</p><div class="pc"><span data-etb="from 20,000 ETB" data-usd="from $250">from 20,000 ETB</span></div></article>
+</div>
+<p class="nt" style="margin-top:1rem">Final quotes depend on scope. Larger product and agent builds are quoted per project.</p>
+</div></section>
 
-      <article class="card">
-        <div class="ico">✈️</div>
-        <h3>Telegram bot</h3>
-        <p>A bot that takes orders, answers common questions and notifies you, right inside Telegram where your customers already are.</p>
-        <ul>
-          <li>Orders, bookings, FAQs, price lists</li>
-          <li>Instant notification to you when someone orders</li>
-          <li>Multi-language: English, Afaan Oromo, Amharic</li>
-          <li>AI replies if you want them</li>
-        </ul>
-        <div class="price"><span data-etb="from 8,000 ETB" data-usd="from $100">from 8,000 ETB</span></div>
-        <small class="note">Example: the Hanif Printing bot below</small>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="contact"><div class="w">
+<span class="k">/contact</span>
+<h2>Tell me what you're <i>trying to build</i></h2>
+<p class="ld">Telegram is fastest. Email works too. I reply within a day.</p>
+<div class="cg">
+<div class="cl">
+<a class="ci" href="https://t.me/Fira385508" target="_blank" rel="noopener">✈️ Telegram: @Fira385508</a>
+<a class="ci" href="mailto:firomsaahmed51@gmail.com">✉️ firomsaahmed51@gmail.com</a>
+<a class="ci" href="tel:+251946004640">📞 +251 94 600 4640</a>
+<a class="ci" href="https://github.com/Firomsa51" target="_blank" rel="noopener">🐙 github.com/Firomsa51</a>
+</div>
+<form id="f" novalidate>
+<label for="n">Your name or company</label><input id="n" required autocomplete="name">
+<label for="d">What do you need?</label>
+<select id="d"><option>AI chatbot / RAG assistant</option><option>AI agent or automation</option><option>Full-stack web product</option><option>Telegram bot</option><option>Not sure yet</option></select>
+<label for="w">Where are you based?</label>
+<select id="w"><option>Ethiopia</option><option>Outside Ethiopia</option></select>
+<label for="m">Project details</label>
+<textarea id="m" rows="4" placeholder="What should it do, for whom, and by when?"></textarea>
+<div class="fb"><button type="submit" class="b bp" data-v="tg">Send on Telegram</button><button type="submit" class="b bg" data-v="mail">Send by email</button></div>
+<p class="nt" id="h" style="margin-top:.8rem" aria-live="polite">Opens Telegram or your email app with the message ready to send.</p>
+</form></div></div></section>
 
-<section id="markets">
-  <div class="wrap">
-    <span class="tag">// Where I work</span>
-    <h2>In Ethiopia <em>and</em> abroad</h2>
-    <div class="grid2">
-      <article class="card market">
-        <h3>🇪🇹 Clients in Ethiopia</h3>
-        <ul>
-          <li>Talk with me in Afaan Oromo, Amharic or English</li>
-          <li>Prices in ETB</li>
-          <li>Shops, printing services, clinics, schools, small companies</li>
-          <li>Bots and websites that fit how local customers really buy</li>
-        </ul>
-      </article>
-      <article class="card market">
-        <h3>🌍 Clients abroad</h3>
-        <ul>
-          <li>100% remote, clear English communication</li>
-          <li>Prices in USD, work split into milestones</li>
-          <li>Startups and small businesses that need an AI chatbot or MVP</li>
-          <li>Regular progress updates, you see the work as it grows</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
+<footer><div class="w ft"><span>Firomsa Ahmed · AI &amp; Full-Stack Engineer</span><span>© <span id="y">2026</span></span></div></footer>
 
-<section id="work" class="alt">
-  <div class="wrap">
-    <span class="tag">// Work</span>
-    <h2>Things I've <em>actually built</em></h2>
-    <p class="lead">Every project below has code you can read on GitHub.</p>
-    <div class="grid2">
-      <article class="card">
-        <h3>SmartSupport AI</h3>
-        <p>A platform where a business uploads its documents and gets a chatbot that answers customers from them. Multi-tenant, with auth, a dashboard and an embeddable widget.</p>
-        <div class="tags"><span>React</span><span>Express</span><span>PostgreSQL + pgvector</span><span>RAG</span><span>OpenAI</span></div>
-        <div class="links-row">
-          <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Live demo →</a>
-          <a href="https://github.com/Firomsa51/SmartSupport-AI" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>Hanif Printing: bot + website</h3>
-        <p>A printing service on Telegram that works in English, Afaan Oromo and Amharic. Customers send files and order details, and the owner gets notified. Paired with an installable website (PWA).</p>
-        <div class="tags"><span>Python</span><span>Telegram Bot</span><span>Next.js PWA</span></div>
-        <div class="links-row">
-          <a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener">Live site →</a>
-          <a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>AI freelance workflow</h3>
-        <p>A team of AI agents that finds freelance jobs, scores them, and writes tailored proposals. A person reviews everything on a secure dashboard before anything is sent.</p>
-        <div class="tags"><span>CrewAI</span><span>Groq</span><span>Flask</span><span>Human-in-the-loop</span></div>
-        <div class="links-row">
-          <a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>AI secretary for Telegram <small class="note">(in progress)</small></h3>
-        <p>A personal assistant that connects to your Telegram account, remembers context and helps you reply. Built phase by phase, with swappable AI providers.</p>
-        <div class="tags"><span>FastAPI</span><span>Telethon</span><span>SQLAlchemy</span><span>OpenAI / Groq</span></div>
-        <div class="links-row">
-          <a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </article>
-    </div>
-    <p class="note" style="margin-top:1.4rem">💬 The chat bubble at the bottom of this page is a live SmartSupport AI chatbot. Try asking it something.</p>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about-grid">
-    <img src="teaching.jpg" alt="Firomsa teaching a group" loading="lazy" width="800" height="600">
-    <div>
-      <span class="tag">// About</span>
-      <h2>Engineer, <em>student</em> and teacher</h2>
-      <p class="lead">I'm a third-year IT student at Haramaya University and I build AI products for real businesses. I also like explaining how things work, so you always understand what I build for you.</p>
-      <div class="facts">
-        <span class="chip">Haramaya University, 3rd year IT</span>
-        <span class="chip">English · Afaan Oromo · Amharic</span>
-        <span class="chip">Next.js · React · Python · FastAPI</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="process" class="alt">
-  <div class="wrap">
-    <span class="tag">// How it works</span>
-    <h2>Simple, <em>no surprises</em></h2>
-    <div class="steps">
-      <div class="step"><h3>Tell me what you need</h3><p>Message me on Telegram or fill in the form. We talk about your business, your customers and your budget.</p></div>
-      <div class="step"><h3>Clear quote, then I build</h3><p>You get a price and a delivery time before we start. I share progress while I work so you can say what to change.</p></div>
-      <div class="step"><h3>Launch and support</h3><p>I put it live, show you how to use it, and stay available for fixes after launch.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <span class="tag">// Contact</span>
-    <h2>Let's talk about <em>your project</em></h2>
-    <p class="lead">Telegram is the fastest way to reach me.</p>
-    <div class="contact-grid">
-      <div class="clist">
-        <a class="citem" href="https://t.me/Fira385508" target="_blank" rel="noopener">✈️ Telegram: @Fira385508 <small class="note">(fastest)</small></a>
-        <a class="citem" href="mailto:firomsaahmed51@gmail.com">✉️ firomsaahmed51@gmail.com</a>
-        <a class="citem" href="tel:+251946004640">📞 +251 94 600 4640</a>
-        <a class="citem" href="https://github.com/Firomsa51" target="_blank" rel="noopener">🐙 github.com/Firomsa51</a>
-      </div>
-
-      <form id="form" novalidate>
-        <label for="name">Your name or business</label>
-        <input id="name" required autocomplete="name">
-        <label for="need">What do you need?</label>
-        <select id="need">
-          <option>AI chatbot for my business</option>
-          <option>Business website</option>
-          <option>Telegram bot</option>
-          <option>Not sure yet</option>
-        </select>
-        <label for="where">Where are you based?</label>
-        <select id="where">
-          <option>Ethiopia</option>
-          <option>Outside Ethiopia</option>
-        </select>
-        <label for="msg">Tell me a little about your idea</label>
-        <textarea id="msg" rows="4" placeholder="What does your business do? What should the project help with?"></textarea>
-        <div class="fbtns">
-          <button type="submit" class="btn btn-p" data-via="tg">Send on Telegram</button>
-          <button type="submit" class="btn btn-g" data-via="mail">Send by email</button>
-        </div>
-        <p class="note" id="hint" style="margin-top:.8rem" aria-live="polite">This opens Telegram or your email app with your message ready to send.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot">
-    <span>Firomsa Ahmed · AI &amp; full-stack developer</span>
-    <span>© <span id="yr">2026</span></span>
-  </div>
-</footer>
-
-<!-- Live SmartSupport AI chatbot -->
 <script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
-
 <script>
-  // Mobile menu
-  var burger = document.getElementById('burger'), mmenu = document.getElementById('mmenu');
-  burger.addEventListener('click', function(){
-    var open = mmenu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-  });
-  mmenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mmenu.classList.remove('open'); }); });
-
-  // Currency toggle (edit the prices in the data-etb / data-usd attributes above)
-  var btnEtb = document.getElementById('btnEtb'), btnUsd = document.getElementById('btnUsd');
-  function setCur(cur){
-    document.querySelectorAll('[data-etb]').forEach(function(el){ el.textContent = el.getAttribute('data-' + cur); });
-    btnEtb.classList.toggle('on', cur === 'etb');
-    btnUsd.classList.toggle('on', cur === 'usd');
-    try { localStorage.setItem('cur', cur); } catch(e){}
-  }
-  btnEtb.addEventListener('click', function(){ setCur('etb'); });
-  btnUsd.addEventListener('click', function(){ setCur('usd'); });
-  var saved = '';
-  try { saved = localStorage.getItem('cur') || ''; } catch(e){}
-  if (!saved) {
-    // guess from the visitor's timezone: Ethiopia = ETB, everyone else = USD
-    try { saved = (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Addis_Ababa') ? 'etb' : 'usd'; } catch(e){ saved = 'etb'; }
-  }
-  setCur(saved);
-
-  // Contact form: no backend needed. It builds the message and opens Telegram or email.
-  var form = document.getElementById('form'), hint = document.getElementById('hint'), via = 'tg';
-  form.querySelectorAll('button[type=submit]').forEach(function(b){ b.addEventListener('click', function(){ via = b.getAttribute('data-via'); }); });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = document.getElementById('name').value.trim();
-    if (!name) { hint.textContent = 'Please enter your name first.'; document.getElementById('name').focus(); return; }
-    var text = 'Hello Firomsa, I am ' + name + '.\n' +
-      'I need: ' + document.getElementById('need').value + '\n' +
-      'Based in: ' + document.getElementById('where').value + '\n\n' +
-      document.getElementById('msg').value.trim();
-    if (via === 'mail') {
-      location.href = 'mailto:firomsaahmed51@gmail.com?subject=' + encodeURIComponent('Project request from ' + name) + '&body=' + encodeURIComponent(text);
-    } else {
-      window.open('https://t.me/Fira385508?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    }
-    hint.textContent = 'Thank you! If nothing opened, message me directly: @Fira385508 on Telegram.';
-  });
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
+var bu=document.getElementById('bu'),mm=document.getElementById('mm');
+bu.addEventListener('click',function(){bu.setAttribute('aria-expanded',mm.classList.toggle('o'))});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('o')})});
+// hero demo: one reveal sequence
+var ms=document.querySelectorAll('[data-s]'),rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ms.forEach(function(el,i){setTimeout(function(){el.classList.add('on')},rm?0:500+i*1100)});
+// currency
+var be=document.getElementById('e'),bd=document.getElementById('u');
+function cur(c){document.querySelectorAll('[data-etb]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});be.classList.toggle('on',c==='etb');bd.classList.toggle('on',c==='usd');try{localStorage.setItem('cur',c)}catch(x){}}
+be.onclick=function(){cur('etb')};bd.onclick=function(){cur('usd')};
+var sv='';try{sv=localStorage.getItem('cur')||''}catch(x){}
+if(!sv){try{sv=Intl.DateTimeFormat().resolvedOptions().timeZone==='Africa/Addis_Ababa'?'etb':'usd'}catch(x){sv='usd'}}
+cur(sv);
+// form
+var f=document.getElementById('f'),h=document.getElementById('h'),v='tg';
+f.querySelectorAll('button[type=submit]').forEach(function(b){b.addEventListener('click',function(){v=b.getAttribute('data-v')})});
+f.addEventListener('submit',function(e){e.preventDefault();
+var n=document.getElementById('n').value.trim();
+if(!n){h.textContent='Please enter your name first.';document.getElementById('n').focus();return}
+var t='Hello Firomsa, I am '+n+'.\nI need: '+document.getElementById('d').value+'\nBased in: '+document.getElementById('w').value+'\n\n'+document.getElementById('m').value.trim();
+if(v==='mail'){location.href='mailto:firomsaahmed51@gmail.com?subject='+encodeURIComponent('Project request from '+n)+'&body='+encodeURIComponent(t)}
+else{window.open('https://t.me/Fira385508?text='+encodeURIComponent(t),'_blank','noopener')}
+h.textContent='Thank you! If nothing opened, message me directly: @Fira385508 on Telegram.'});
+document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
