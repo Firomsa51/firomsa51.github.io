@@ -5,9 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots</title>
   <meta name="description" content="I build AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad. English, Afaan Oromo and Amharic.">
+  <link rel="canonical" href="https://firomsa.me/">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://firomsa.me/">
   <meta property="og:title" content="Firomsa Ahmed | AI Chatbots, Websites & Telegram Bots">
   <meta property="og:description" content="AI chatbots, business websites and Telegram bots for clients in Ethiopia and abroad.">
+  <meta property="og:image" content="https://firomsa.me/images/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://firomsa.me/images/og-card.jpg">
   <meta name="theme-color" content="#050b16">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Firomsa Ahmed","url":"https://firomsa.me/","image":"https://firomsa.me/images/firomsa.webp","jobTitle":"Full-Stack & AI Engineer","email":"mailto:firomsaahmed51@gmail.com","sameAs":["https://github.com/Firomsa51","https://t.me/Fira385508"],"knowsLanguage":["en","om","am"]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -30,7 +40,8 @@
 
     nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,11,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
     .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-    .logo{font-family:var(--serif);font-size:1.4rem}
+    .logo{font-family:var(--serif);font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
+    .logo img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
     .links{display:flex;gap:1.8rem;align-items:center;list-style:none;font-size:.9rem;color:var(--muted)}
     .links a:hover{color:var(--text)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
@@ -43,10 +54,15 @@
     .mmenu{display:none;flex-direction:column;gap:1rem;padding:1.2rem 16px 1.5rem;background:var(--surface);border-bottom:1px solid var(--border)}
     .mmenu.open{display:flex}
 
-    .hero{padding:150px 0 90px;position:relative}
+    .hero{padding:140px 0 90px;position:relative}
     .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 15% 20%,rgba(74,163,255,.14),transparent 70%),radial-gradient(40% 40% at 90% 60%,rgba(44,234,163,.07),transparent 70%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:48px;align-items:center;position:relative}
+    .hero-photo{justify-self:center;position:relative}
+    .hero-photo img{display:block;width:min(100%,360px);aspect-ratio:1;object-fit:cover;object-position:center 20%;border-radius:28px;border:1px solid var(--border);box-shadow:0 0 0 8px rgba(74,163,255,.06),0 30px 80px rgba(74,163,255,.18)}
+    .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(5,11,22,.82);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:999px;padding:.35rem .9rem;font-size:.8rem;color:var(--text)}
+    .hero-photo figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent2);margin-right:.5rem}
     .badge{display:inline-block;font-family:var(--mono);font-size:.72rem;color:var(--accent2);border:1px solid rgba(44,234,163,.3);border-radius:999px;padding:.3rem .9rem;margin-bottom:1.4rem}
-    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;margin-bottom:1.2rem;max-width:860px}
+    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.08;margin-bottom:1.2rem}
     .hero h1 em{color:var(--accent)}
     .hero p{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:2rem}
     .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.2rem}
@@ -68,7 +84,6 @@
     .card li{padding-left:1.3rem;position:relative;margin-bottom:.4rem}
     .card li::before{content:"✓";position:absolute;left:0;color:var(--accent2)}
     .price{font-family:var(--serif);font-size:1.7rem;margin-top:.4rem}
-    .price small{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
     .alt{background:var(--surface)}
     .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0}
     .tags span{font-family:var(--mono);font-size:.68rem;color:var(--accent);background:rgba(74,163,255,.08);border-radius:999px;padding:.2rem .65rem}
@@ -81,6 +96,10 @@
     .step p{color:var(--muted);font-size:.92rem}
     .market h3{display:flex;align-items:center;gap:.6rem}
 
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+    .about-grid img{display:block;width:100%;border-radius:22px;border:1px solid var(--border);aspect-ratio:4/3;object-fit:cover}
+    .facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+
     .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;margin-top:1.6rem}
     .clist{display:flex;flex-direction:column;gap:.8rem}
     .citem{display:flex;gap:.9rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.95rem 1.1rem;font-size:.95rem;overflow-wrap:anywhere}
@@ -89,7 +108,7 @@
     label{display:block;font-size:.82rem;color:var(--muted);margin:.9rem 0 .35rem}
     label:first-of-type{margin-top:0}
     input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:.75rem .9rem;font:inherit;font-size:.95rem}
-    input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+    input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     .fbtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
     .fbtns .btn{flex:1;min-width:150px}
     footer{border-top:1px solid var(--border);padding:1.6rem 0;color:var(--muted);font-size:.85rem}
@@ -97,9 +116,13 @@
 
     @media (max-width:860px){
       .links,.nav-cta{display:none}.burger{display:block}
-      .grid3,.grid2,.steps,.contact-grid{grid-template-columns:1fr}
+      .grid3,.grid2,.steps,.contact-grid,.about-grid{grid-template-columns:1fr}
       section{padding:64px 0}
-      .hero{padding:120px 0 64px}
+      .hero{padding:110px 0 64px}
+      .hero-grid{grid-template-columns:1fr;gap:28px}
+      .hero-photo{order:-1;justify-self:start}
+      .hero-photo img{width:120px;border-radius:50%}
+      .hero-photo figcaption{display:none}
     }
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
@@ -108,10 +131,11 @@
 
 <nav>
   <div class="wrap nav-in">
-    <a href="#top" class="logo">Firomsa Ahmed</a>
+    <a href="#top" class="logo"><img src="images/favicon.png" alt="" width="32" height="32">Firomsa Ahmed</a>
     <ul class="links">
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#process">How it works</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -119,24 +143,30 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
   <div class="mmenu" id="mmenu">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <span class="badge">Available for new projects · Ethiopia &amp; worldwide</span>
-    <h1>AI chatbots, websites and Telegram bots that <em>help your business sell</em>.</h1>
-    <p>I'm Firomsa, a full-stack and AI engineer. I build the tools that answer your customers, take orders and put your business online, in English, Afaan Oromo and Amharic.</p>
-    <div class="cta">
-      <a href="#contact" class="btn btn-p">Get a free quote</a>
-      <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="btn btn-g">Try the live chatbot demo</a>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="badge">Available for new projects · Ethiopia &amp; worldwide</span>
+      <h1>AI chatbots, websites and Telegram bots that <em>help your business sell</em>.</h1>
+      <p>I'm Firomsa, a full-stack and AI engineer. I build the tools that answer your customers, take orders and put your business online, in English, Afaan Oromo and Amharic.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-p">Get a free quote</a>
+        <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="btn btn-g">Try the live chatbot demo</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Working with clients in Ethiopia</span>
+        <span class="chip">Working remotely with clients abroad</span>
+        <span class="chip">Replies within a day</span>
+      </div>
     </div>
-    <div class="chips">
-      <span class="chip">Working with clients in Ethiopia</span>
-      <span class="chip">Working remotely with clients abroad</span>
-      <span class="chip">Replies within a day</span>
-    </div>
+    <figure class="hero-photo">
+      <img src="images/firomsa.webp" alt="Firomsa Ahmed, full-stack and AI engineer" width="400" height="400" fetchpriority="high">
+      <figcaption>Firomsa Ahmed · Ethiopia (UTC+3)</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -244,6 +274,7 @@
         <p>A printing service on Telegram that works in English, Afaan Oromo and Amharic. Customers send files and order details, and the owner gets notified. Paired with an installable website (PWA).</p>
         <div class="tags"><span>Python</span><span>Telegram Bot</span><span>Next.js PWA</span></div>
         <div class="links-row">
+          <a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener">Live site →</a>
           <a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener">Code →</a>
         </div>
       </article>
@@ -268,7 +299,23 @@
   </div>
 </section>
 
-<section id="process">
+<section id="about">
+  <div class="wrap about-grid">
+    <img src="teaching.jpg" alt="Firomsa teaching a group" loading="lazy" width="800" height="600">
+    <div>
+      <span class="tag">// About</span>
+      <h2>Engineer, <em>student</em> and teacher</h2>
+      <p class="lead">I'm a third-year IT student at Haramaya University and I build AI products for real businesses. I also like explaining how things work, so you always understand what I build for you.</p>
+      <div class="facts">
+        <span class="chip">Haramaya University, 3rd year IT</span>
+        <span class="chip">English · Afaan Oromo · Amharic</span>
+        <span class="chip">Next.js · React · Python · FastAPI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="alt">
   <div class="wrap">
     <span class="tag">// How it works</span>
     <h2>Simple, <em>no surprises</em></h2>
@@ -280,7 +327,7 @@
   </div>
 </section>
 
-<section id="contact" class="alt">
+<section id="contact">
   <div class="wrap">
     <span class="tag">// Contact</span>
     <h2>Let's talk about <em>your project</em></h2>
@@ -349,7 +396,7 @@
   }
   btnEtb.addEventListener('click', function(){ setCur('etb'); });
   btnUsd.addEventListener('click', function(){ setCur('usd'); });
-  var saved = 'etb';
+  var saved = '';
   try { saved = localStorage.getItem('cur') || ''; } catch(e){}
   if (!saved) {
     // guess from the visitor's timezone: Ethiopia = ETB, everyone else = USD
