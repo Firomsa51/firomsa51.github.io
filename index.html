@@ -1,825 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firomsa Ahmed | AI & Full‑Stack Engineer · World‑Class Portfolio</title>
-    <meta name="description" content="Firomsa Ahmed – AI & Full‑Stack Engineer. I design and ship production AI systems: RAG chatbots, agentic workflows, and full‑stack products for global teams. Advanced portfolio.">
-    <link rel="canonical" href="https://firomsa.me/">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://firomsa.me/">
-    <meta property="og:title" content="Firomsa Ahmed | AI & Full‑Stack Engineer for Global Teams">
-    <meta property="og:description" content="Advanced AI & full‑stack engineering portfolio. RAG, agents, production‑ready systems.">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Firomsa Ahmed · AI & Full‑Stack Engineer">
-    <meta name="twitter:description" content="World‑class AI & full‑stack portfolio. RAG, agentic workflows, production systems.">
-    <!-- Google Fonts & Font Awesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0b0d10;
-            color: #eef2f6;
-            line-height: 1.6;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        /* Advanced gradient background */
-        .background-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 30%, rgba(0, 180, 255, 0.08), transparent 40%),
-                        radial-gradient(circle at 80% 70%, rgba(140, 0, 255, 0.08), transparent 45%),
-                        radial-gradient(circle at 40% 80%, rgba(0, 255, 200, 0.05), transparent 40%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .container {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 24px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Navigation */
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 24px 0;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(11, 13, 16, 0.7);
-            transition: all 0.3s ease;
-        }
-
-        .logo a {
-            font-size: 1.8rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #fff 0%, #a0c8ff 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #b0b8c5;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-            letter-spacing: -0.01em;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-        }
-
-        .nav-cta {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-weight: 600;
-            color: #fff !important;
-            transition: all 0.3s ease;
-        }
-
-        .nav-cta:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section – Advanced */
-        .hero {
-            padding: 100px 0 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            position: relative;
-        }
-
-        .hero-badge {
-            background: rgba(0, 180, 255, 0.12);
-            border: 1px solid rgba(0, 180, 255, 0.3);
-            border-radius: 100px;
-            padding: 8px 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #8ac9ff;
-            margin-bottom: 28px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            backdrop-filter: blur(4px);
-            letter-spacing: 0.3px;
-        }
-
-        .hero-badge i {
-            font-size: 0.8rem;
-        }
-
-        .hero h1 {
-            font-size: 4.8rem;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-            max-width: 1100px;
-            margin-bottom: 24px;
-            background: linear-gradient(to bottom right, #ffffff 30%, #b0d0ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, #48a9ff, #a86eff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-sub {
-            font-size: 1.3rem;
-            color: #a0aab8;
-            max-width: 760px;
-            margin-bottom: 48px;
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 80px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            border: none;
-            padding: 16px 36px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.7);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 16px 36px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: #eef2f6;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(8px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px);
-        }
-
-        /* Stats strip */
-        .stats-strip {
-            display: flex;
-            justify-content: center;
-            gap: 80px;
-            padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            width: 100%;
-            flex-wrap: wrap;
-            margin-bottom: 80px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.4rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: linear-gradient(to right, #fff, #a0c8ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: #8b95a5;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 500;
-            margin-top: 4px;
-        }
-
-        /* Section headers */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 48px;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .section-header h2 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            background: linear-gradient(to right, #fff, #b0b8c5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-        }
-
-        .section-header p {
-            color: #8b95a5;
-            font-size: 1.1rem;
-            max-width: 500px;
-        }
-
-        .view-all {
-            color: #8ac9ff;
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            transition: gap 0.2s;
-        }
-
-        .view-all:hover {
-            gap: 12px;
-        }
-
-        /* Advanced Project Grid */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-            margin-bottom: 100px;
-        }
-
-        .project-card {
-            background: rgba(18, 22, 28, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 28px;
-            padding: 32px 28px;
-            transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.6);
-        }
-
-        .project-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 10%, rgba(72, 169, 255, 0.08), transparent 60%);
-            opacity: 0;
-            transition: opacity 0.4s;
-            pointer-events: none;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(72, 169, 255, 0.3);
-            box-shadow: 0 30px 50px -20px rgba(37, 99, 235, 0.25);
-        }
-
-        .card-icon {
-            font-size: 2.2rem;
-            margin-bottom: 28px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            width: fit-content;
-        }
-
-        .project-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #9aa4b2;
-            font-size: 0.98rem;
-            line-height: 1.6;
-            margin-bottom: 28px;
-            flex: 1;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .tech-tag {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 40px;
-            padding: 5px 14px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #b0c8e0;
-            letter-spacing: 0.2px;
-        }
-
-        .card-link {
-            text-decoration: none;
-            color: #8ac9ff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: auto;
-            transition: gap 0.2s;
-            width: fit-content;
-        }
-
-        .card-link:hover {
-            gap: 12px;
-            color: #b0d9ff;
-        }
-
-        /* Feature Split Section */
-        .feature-split {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            padding: 60px 0 80px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            flex-wrap: wrap;
-        }
-
-        .feature-content {
-            flex: 1 1 400px;
-        }
-
-        .feature-content .eyebrow {
-            color: #8ac9ff;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .feature-content h2 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 24px;
-        }
-
-        .feature-content p {
-            color: #9aa4b2;
-            font-size: 1.1rem;
-            margin-bottom: 32px;
-            max-width: 500px;
-        }
-
-        .feature-list {
-            list-style: none;
-        }
-
-        .feature-list li {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-            color: #cdd6e2;
-            font-size: 1rem;
-        }
-
-        .feature-list i {
-            color: #48a9ff;
-            font-size: 1.2rem;
-        }
-
-        .feature-visual {
-            flex: 1 1 400px;
-            background: rgba(18, 22, 28, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 32px;
-            padding: 32px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7);
-        }
-
-        .visual-code {
-            font-family: 'SF Mono', 'Fira Code', monospace;
-            background: #0f1218;
-            padding: 20px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            overflow-x: auto;
-            font-size: 0.9rem;
-            line-height: 1.7;
-            color: #cbd5e1;
-        }
-
-        .visual-code .comment {
-            color: #5f6b7a;
-        }
-
-        .visual-code .keyword {
-            color: #c084fc;
-        }
-
-        .visual-code .string {
-            color: #6ee7b7;
-        }
-
-        .visual-code .function {
-            color: #60a5fa;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 60px 0 40px;
-            margin-top: 40px;
-            position: relative;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .footer-brand p {
-            color: #8b95a5;
-            margin-top: 16px;
-            max-width: 300px;
-            font-size: 0.95rem;
-        }
-
-        .footer-column h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: -0.01em;
-            color: #d0dae8;
-        }
-
-        .footer-column a {
-            display: block;
-            color: #8b95a5;
-            text-decoration: none;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .footer-column a:hover {
-            color: #fff;
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            color: #6b7684;
-            font-size: 0.9rem;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .social-links a {
-            color: #8b95a5;
-            font-size: 1.2rem;
-            transition: color 0.2s;
-        }
-
-        .social-links a:hover {
-            color: #fff;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .hero h1 { font-size: 3.8rem; }
-            .project-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .navbar { flex-direction: column; gap: 16px; }
-            .nav-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
-            .hero h1 { font-size: 2.8rem; }
-            .hero-sub { font-size: 1.1rem; }
-            .stats-strip { gap: 40px; }
-            .project-grid { grid-template-columns: 1fr; }
-            .section-header h2 { font-size: 2.2rem; }
-            .feature-split { flex-direction: column; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .footer-bottom { flex-direction: column; text-align: center; }
-        }
-
-        /* Animation utilities */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firomsa Ahmed | AI & Full-Stack Engineer for Global Teams</title>
+<meta name="description" content="I design and ship production AI systems: RAG chatbots, agentic workflows and full-stack products for companies worldwide. Remote, English-first.">
+<link rel="canonical" href="https://firomsa.me/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://firomsa.me/">
+<meta property="og:title" content="Firomsa Ahmed | AI & Full-Stack Engineer for Global Teams">
+<meta property="og:description" content="Production AI systems, RAG chatbots and full-stack products for companies worldwide.">
+<!-- Updated OG Image to match your uploaded assets -->
+<meta property="og:image" content="https://firomsa.me/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firomsa Ahmed — AI & Full-Stack Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://firomsa.me/images/og-card.jpg">
+<meta name="theme-color" content="#07090f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Firomsa Ahmed","url":"https://firomsa.me/","image":"https://firomsa.me/images/firomsa.webp","jobTitle":"AI & Full-Stack Engineer","email":"mailto:firomsaahmed51@gmail.com","sameAs":["https://github.com/Firomsa51","https://t.me/Fira385508"],"knowsLanguage":["en","om","am"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#07090f;--s1:#0c1019;--s2:#121826;--line:rgba(160,175,220,.13);--tx:#eef0f6;--mu:#96a0b8;--ac:#8ea2ff;--wm:#ffb86b;--ok:#5be3b0;
+--se:'Fraunces',Georgia,serif;--sa:'Inter',system-ui,sans-serif;--mo:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sa);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(100% - 40px,1160px);margin:0 auto}
+section{padding:96px 0}
+.k{font-family:var(--mo);font-size:.75rem;color:var(--mu);margin-bottom:.9rem;display:block}
+h2{font-family:var(--se);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:1rem;max-width:780px}
+h2 i{color:var(--ac)}
+.ld{color:var(--mu);max-width:620px;font-size:1.05rem}
+.mo{font-family:var(--mo)}
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,9,15,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.ni{display:flex;align-items:center;justify-content:space-between;height:66px}
+.lg{display:flex;align-items:center;gap:.7rem;font-family:var(--se);font-size:1.25rem}
+.lg img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.lk{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;color:var(--mu)}
+.lk a:hover{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.bp{background:var(--tx);color:#07090f}.bp:hover{background:var(--ac)}
+.bg{border-color:var(--line);background:rgba(255,255,255,.03)}.bg:hover{border-color:var(--ac)}
+.bs{padding:.5rem 1.1rem;font-size:.85rem}
+.bu{display:none;background:none;border:0;color:var(--tx);font-size:1.6rem;cursor:pointer}
+.mm{display:none;flex-direction:column;gap:1rem;padding:1.2rem 20px 1.5rem;background:var(--s1);border-bottom:1px solid var(--line)}
+.mm.o{display:flex}
+.hero{padding:140px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 80% 30%,rgba(142,162,255,.16),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px;-webkit-mask:linear-gradient(#000 20%,transparent 85%);mask:linear-gradient(#000 20%,transparent 85%);opacity:.7;pointer-events:none}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+.st{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mo);font-size:.75rem;color:var(--mu);margin-bottom:1.6rem}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,227,176,.15)}
+.hero h1{font-family:var(--se);font-weight:400;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:1.4rem}
+.hero h1 i{color:var(--ac)}
+.hero .ld{margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.4rem}
+.me{display:flex;align-items:center;gap:1rem;color:var(--mu);font-size:.88rem}
+.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid var(--line)}
+.me b{color:var(--tx);display:block;font-weight:600}
+.dm{background:var(--s1);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(142,162,255,.04);overflow:hidden}
+.dh{display:flex;justify-content:space-between;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-family:var(--mo);font-size:.72rem;color:var(--mu)}
+.db{padding:1.2rem;min-height:330px;display:flex;flex-direction:column;gap:.8rem;font-size:.9rem}
+.m{max-width:88%;padding:.7rem .95rem;border-radius:14px;opacity:0;transform:translateY(6px);transition:.35s}
+.m.on{opacity:1;transform:none}
+.mu_{align-self:flex-end;background:var(--ac);color:#07090f;border-bottom-right-radius:4px}
+.mb{background:var(--s2);border-bottom-left-radius:4px}
+.tr{font-family:var(--mo);font-size:.7rem;color:var(--mu);border-left:2px solid var(--wm);padding-left:.7rem}
+.src{display:inline-block;font-family:var(--mo);font-size:.68rem;color:var(--ok);border:1px solid rgba(91,227,176,.3);border-radius:6px;padding:.1rem .5rem;margin:.5rem .3rem 0 0}
+.dn{padding:.7rem 1.1rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--mu)}
+.dn a{color:var(--ac)}
+/* --- NEW: Interactive Demo Input --- */
+.demo-input{display:flex;gap:.5rem;padding:.6rem 1.1rem;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.demo-input input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;color:var(--tx);font-family:var(--sa);font-size:.85rem}
+.demo-input input:focus{outline:1px solid var(--ac)}
+.demo-input button{background:var(--tx);color:var(--bg);border:none;border-radius:8px;padding:.5rem 1rem;font-weight:600;font-size:.85rem;cursor:pointer;transition:background .2s}
+.demo-input button:hover{background:var(--ac)}
+
+.tk{border-block:1px solid var(--line);padding:1.3rem 0;background:var(--s1)}
+.tki{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:space-between;font-family:var(--mo);font-size:.78rem;color:var(--mu)}
+.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:2.4rem}
+.c{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:1.7rem;transition:border-color .2s}
+.c:hover{border-color:rgba(142,162,255,.45)}
+.c h3{font-family:var(--se);font-weight:400;font-size:1.45rem;line-height:1.2;margin-bottom:.6rem}
+.c p{color:var(--mu);font-size:.95rem}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tg span{font-family:var(--mo);font-size:.7rem;color:var(--ac);border:1px solid rgba(142,162,255,.25);border-radius:6px;padding:.15rem .55rem}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:2rem}
+.cs h3{font-family:var(--mo);font-weight:500;font-size:.78rem;color:var(--wm);margin:1.4rem 0 .4rem}
+.cs h3:first-child{margin-top:0}
+.cs p{color:var(--mu)}
+.fl{display:flex;flex-direction:column;gap:0;margin-top:1.6rem}
+.fn{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.9rem 1.1rem;background:var(--bg);border:1px solid var(--line);font-size:.9rem;position:relative}
+.fn+.fn{margin-top:-1px}
+.fn:first-child{border-radius:12px 12px 0 0}.fn:last-child{border-radius:0 0 12px 12px}
+.fn b{font-family:var(--mo);font-weight:500;font-size:.78rem;color:var(--ac)}
+.fn span{color:var(--mu)}
+.lr{display:flex;gap:1.2rem;margin-top:1.8rem;font-weight:600;font-size:.92rem}
+.lr a{color:var(--ac)}.lr a:hover{text-decoration:underline}
+
+/* --- NEW: Project Metrics & Thumbnails --- */
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2.4rem}
+.pj .c h3{font-size:1.25rem}
+.pj .c p{margin-bottom: 1rem;}
+.pj-img{width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--line);}
+.metric{font-family:var(--mo);font-size:.75rem;color:var(--ok);margin-bottom:.8rem;display:flex;align-items:center;gap:.4rem}
+.metric::before{content:"↗";font-size:.9rem}
+
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.4rem}
+.pr .c{padding:1.5rem}
+.pr b{font-family:var(--mo);font-weight:500;font-size:.8rem;color:var(--wm)}
+.pr h3{font-size:1.2rem;margin:.5rem 0}
+.tgl{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:1.6rem 0 0;background:var(--s2)}
+.tgl button{background:none;border:0;color:var(--mu);padding:.45rem 1.1rem;border-radius:8px;font:600 .85rem var(--sa);cursor:pointer}
+.tgl button.on{background:var(--tx);color:#07090f}
+.tgl button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pc{font-family:var(--se);font-size:1.6rem;margin-top:.8rem}
+.nt{font-size:.8rem;color:var(--mu)}
+.cg{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;margin-top:2rem}
+.cl{display:flex;flex-direction:column;gap:.8rem}
+.ci{display:flex;gap:.9rem;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.95rem;overflow-wrap:anywhere}
+.ci:hover{border-color:var(--ac)}
+form{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:1.7rem}
+label{display:block;font-size:.82rem;color:var(--mu);margin:.9rem 0 .35rem}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;font:inherit;font-size:.95rem}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fb{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}.fb .b{flex:1;min-width:150px}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--mu);font-size:.85rem}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:900px){
+.lk,.nc{display:none}.bu{display:block}
+.hg,.cs,.cg,.pj{grid-template-columns:1fr}
+.pr{grid-template-columns:1fr 1fr}
+.bn{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}
+section{padding:68px 0}.hero{padding:112px 0 60px}
+.fn{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:520px){.pr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-    <div class="background-glow"></div>
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <div class="logo"><a href="/">Firomsa.</a></div>
-            <div class="nav-links">
-                <a href="#work">Work</a>
-                <a href="#expertise">Expertise</a>
-                <a href="#process">Process</a>
-                <a href="#contact" class="nav-cta">Let's talk</a>
-            </div>
-        </nav>
+<nav><div class="w ni">
+<a href="#top" class="lg"><img src="images/favicon.png" alt="Firomsa Ahmed Logo" width="34" height="34">Firomsa Ahmed</a>
+<ul class="lk"><li><a href="#capabilities">Capabilities</a></li><li><a href="#case">Case study</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">Approach</a></li><li><a href="#contact">Contact</a></li></ul>
+<a href="#contact" class="b bp bs nc">Start a project</a>
+<button class="bu" id="bu" aria-label="Open menu" aria-expanded="false">☰</button></div>
+<div class="mm" id="mm"><a href="#capabilities">Capabilities</a><a href="#case">Case study</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div></nav>
 
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-badge fade-up">
-                <i class="fas fa-bolt"></i> Available for global engagements · Q3 2025
-            </div>
-            <h1 class="fade-up">AI systems that <span>think, act, and scale</span> for global teams.</h1>
-            <p class="hero-sub fade-up">I design and ship production‑grade RAG pipelines, agentic workflows, and full‑stack products. English‑first, remote‑native, and obsessed with outcomes.</p>
-            <div class="hero-actions fade-up">
-                <a href="#work" class="btn-primary"><i class="fas fa-rocket"></i> Explore advanced work</a>
-                <a href="#contact" class="btn-secondary"><i class="fas fa-calendar-alt"></i> Book a discovery call</a>
-            </div>
-            <div class="stats-strip fade-up">
-                <div class="stat-item">
-                    <div class="stat-number">7+</div>
-                    <div class="stat-label">Years shipping</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">40+</div>
-                    <div class="stat-label">AI systems deployed</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">15+</div>
-                    <div class="stat-label">Countries served</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">99.9%</div>
-                    <div class="stat-label">Uptime SLA</div>
-                </div>
-            </div>
-        </section>
+<header class="hero" id="top"><div class="w hg">
+<div>
+<span class="st">Open for projects · Remote · Worldwide</span>
+<h1>I build AI systems that <i>work in production</i>, not just in demos.</h1>
+<p class="ld">Full-stack and AI engineer. I design retrieval-based chatbots, agentic workflows and web products for companies that need them reliable, measurable and easy to maintain.</p>
+<div class="cta">
+<a href="#contact" class="b bp">Start a project</a>
+<a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener" class="b bg">Try the live product</a>
+<a href="firomsa-cv.pdf" class="b bg" download>Download CV</a> <!-- Added CV link -->
+</div>
+<div class="me"><img src="images/firomsa.webp" alt="Firomsa Ahmed" width="56" height="56" fetchpriority="high"><div><b>Firomsa Ahmed</b>AI &amp; Full-Stack Engineer · UTC+3 · English, Afaan Oromo, Amharic</div></div>
+</div>
+<div class="dm" aria-label="Interactive document-grounded chatbot demo">
+<div class="dh"><span>support-assistant</span><span>grounded in your docs</span></div>
+<div class="db" id="db">
+<div class="m mu_" data-s>Can I return an opened item after 30 days?</div>
+<div class="m tr" data-s>retrieve("return policy") → 3 passages · top score 0.91</div>
+<div class="m mb" data-s>Opened items can be returned within 45 days if the original packaging is included. After that, store credit only.<br><span class="src">returns.pdf · p.2</span><span class="src">faq.md · §4</span></div>
+</div>
+<!-- Interactive Demo Input -->
+<div class="demo-input">
+<input type="text" id="demo-q" placeholder="Ask about returns…" aria-label="Ask the demo a question">
+<button type="button" id="demo-btn">Ask</button>
+</div>
+<div class="dn">Real-time demo. <a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Open full product</a></div>
+</div></div></header>
 
-        <!-- Projects Section – Advanced -->
-        <section id="work">
-            <div class="section-header fade-up">
-                <div>
-                    <h2>Advanced production systems</h2>
-                    <p>Real deployments, measurable impact. Each project is engineered for scale, observability, and global compliance.</p>
-                </div>
-                <a href="#" class="view-all">Case studies <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card fade-up">
-                    <div class="card-icon"><i class="fas fa-robot"></i></div>
-                    <h3>NeuroRAG – Agentic Chat Platform</h3>
-                    <p>Production RAG chatbot with autonomous tool use, hybrid search, and enterprise auth. Handles 12k+ queries/day with sub‑200ms latency.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">LangGraph</span>
-                        <span class="tech-tag">Pinecone</span>
-                        <span class="tech-tag">FastAPI</span>
-                        <span class="tech-tag">Next.js</span>
-                    </div>
-                    <a href="#" class="card-link">Explore architecture <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card fade-up">
-                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Orion – Full‑Stack Analytics</h3>
-                    <p>Real‑time data platform for e‑commerce with AI‑driven insights, anomaly detection, and a custom query builder. Used by 200+ brands.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">ClickHouse</span>
-                        <span class="tech-tag">TensorFlow</span>
-                    </div>
-                    <a href="#" class="card-link">View case study <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card fade-up">
-                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h3>Aegis – Compliance AI</h3>
-                    <p>Document intelligence system for financial compliance. Extracts, cross‑references, and flags risks across 50k+ docs with 98.4% accuracy.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Unstructured</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Docker</span>
-                    </div>
-                    <a href="#" class="card-link">See implementation <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
+<div class="tk"><div class="w tki"><span>React · Next.js · TypeScript</span><span>Python · FastAPI · Flask</span><span>PostgreSQL · pgvector</span><span>RAG · Agents · LLM APIs</span><span>Docker · Vercel · Linux</span></div></div>
 
-        <!-- Feature Split – Advanced Expertise -->
-        <section id="expertise" class="feature-split">
-            <div class="feature-content fade-up">
-                <div class="eyebrow">Deep expertise</div>
-                <h2>Agentic workflows, RAG, and production AI</h2>
-                <p>I build systems that go beyond prototypes – with evaluation loops, guardrails, and observability baked in from day one.</p>
-                <ul class="feature-list">
-                    <li><i class="fas fa-check-circle"></i> Multi‑agent orchestration with LangGraph & AutoGen</li>
-                    <li><i class="fas fa-check-circle"></i> Advanced RAG: hybrid search, re‑ranking, and query routing</li>
-                    <li><i class="fas fa-check-circle"></i> Full‑stack: Next.js, FastAPI, PostgreSQL, and vector DBs</li>
-                    <li><i class="fas fa-check-circle"></i> LLM Ops: evaluation, monitoring, and cost‑aware routing</li>
-                    <li><i class="fas fa-check-circle"></i> Global‑ready: i18n, data residency, and compliance</li>
-                </ul>
-            </div>
-            <div class="feature-visual fade-up">
-                <div class="visual-code">
-                    <div><span class="comment"># agentic_rag_workflow.py</span></div>
-                    <div><span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> StateGraph</div>
-                    <div><span class="keyword">from</span> .agents <span class="keyword">import</span> Retriever, Reasoner, ToolExecutor</div>
-                    <div><br></div>
-                    <div>workflow = StateGraph(AgentState)</div>
-                    <div>workflow.add_node(<span class="string">"retrieve"</span>, Retriever())</div>
-                    <div>workflow.add_node(<span class="string">"reason"</span>, Reasoner())</div>
-                    <div>workflow.add_node(<span class="string">"tools"</span>, ToolExecutor())</div>
-                    <div><br></div>
-                    <div>workflow.set_entry_point(<span class="string">"retrieve"</span>)</div>
-                    <div>workflow.add_conditional_edges(<span class="string">"reason"</span>,</div>
-                    <div>  <span class="keyword">lambda</span> s: s.next_step,</div>
-                    <div>  {<span class="string">"tools"</span>: <span class="string">"tools"</span>, <span class="string">"end"</span>: END})</div>
-                    <div><br></div>
-                    <div>app = workflow.compile() <span class="comment"># production ready</span></div>
-                </div>
-            </div>
-        </section>
+<section id="capabilities"><div class="w">
+<span class="k">/capabilities</span>
+<h2>What I can take <i>from idea to live</i></h2>
+<div class="bn">
+<article class="c s4"><h3>Retrieval-grounded AI assistants</h3><p>Chatbots that answer from a company's own documents and cite the source, so answers can be checked. Ingestion, chunking, embeddings, retrieval, evaluation and an embeddable widget.</p><div class="tg"><span>RAG</span><span>pgvector</span><span>Embeddings</span><span>OpenAI</span><span>Groq</span></div></article>
+<article class="c s2"><h3>Agentic workflows</h3><p>Multi-step agents with a human approval step before anything is sent.</p><div class="tg"><span>CrewAI</span><span>Human-in-the-loop</span></div></article>
+<article class="c s2"><h3>Full-stack products</h3><p>Multi-tenant apps with auth, dashboards and clean APIs.</p><div class="tg"><span>Next.js</span><span>Express</span><span>Clerk</span></div></article>
+<article class="c s4"><h3>Messaging bots and automation</h3><p>Telegram bots that take orders, route requests and notify teams, in several languages. Integrations with the tools a business already uses.</p><div class="tg"><span>Telegram</span><span>Python</span><span>Webhooks</span><span>PWA</span></div></article>
+</div></div></section>
 
-        <!-- Process Section (added advanced touch) -->
-        <section id="process" style="padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05);">
-            <div class="section-header fade-up">
-                <div>
-                    <h2>How I engineer</h2>
-                    <p>From whiteboard to global scale – a battle‑tested process.</p>
-                </div>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px;">
-                <div class="fade-up" style="background: rgba(255,255,255,0.02); border-radius: 24px; padding: 28px; border: 1px solid rgba(255,255,255,0.05);">
-                    <div style="font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #48a9ff, #a86eff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;">01</div>
-                    <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Discovery & architecture</h4>
-                    <p style="color: #8b95a5; font-size: 0.95rem;">Deep dive into your data, users, and constraints. Deliver a system blueprint and success metrics.</p>
-                </div>
-                <div class="fade-up" style="background: rgba(255,255,255,0.02); border-radius: 24px; padding: 28px; border: 1px solid rgba(255,255,255,0.05);">
-                    <div style="font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #48a9ff, #a86eff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;">02</div>
-                    <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Rapid prototyping</h4>
-                    <p style="color: #8b95a5; font-size: 0.95rem;">Working MVP in 2–3 weeks with real‑time feedback. Evaluate, iterate, and validate with your team.</p>
-                </div>
-                <div class="fade-up" style="background: rgba(255,255,255,0.02); border-radius: 24px; padding: 28px; border: 1px solid rgba(255,255,255,0.05);">
-                    <div style="font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #48a9ff, #a86eff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;">03</div>
-                    <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Production hardening</h4>
-                    <p style="color: #8b95a5; font-size: 0.95rem;">Add observability, guardrails, rate limiting, and CI/CD. Load‑test and prepare for scale.</p>
-                </div>
-                <div class="fade-up" style="background: rgba(255,255,255,0.02); border-radius: 24px; padding: 28px; border: 1px solid rgba(255,255,255,0.05);">
-                    <div style="font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #48a9ff, #a86eff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;">04</div>
-                    <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Deploy & evolve</h4>
-                    <p style="color: #8b95a5; font-size: 0.95rem;">Global rollout with monitoring, then continuous optimization and feature expansion.</p>
-                </div>
-            </div>
-        </section>
+<section id="case" class="alt"><div class="w">
+<span class="k">/case-study</span>
+<h2>SmartSupport AI: <i>a multi-tenant chatbot platform</i></h2>
+<div class="cs">
+<div>
+<h3>PROBLEM</h3><p>Small and mid-size businesses answer the same customer questions all day, and generic chatbots invent answers.</p>
+<h3>SOLUTION</h3><p>A platform where each business uploads its documents, configures an assistant and embeds it on its site. Answers come only from that business's content, with sources shown. Each tenant's data is isolated.</p>
+<h3>STACK</h3><p>React, Express, PostgreSQL with pgvector, OpenAI, Clerk for auth, deployed on Vercel.</p>
+<div class="lr"><a href="https://smart-support-ai-firo.vercel.app/" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/Firomsa51/SmartSupport-AI" target="_blank" rel="noopener">Source code →</a></div>
+</div>
+<div><span class="k">/request flow</span>
+<div class="fl">
+<div class="fn"><b>1 Ingest</b><span>Documents are parsed and split into chunks</span></div>
+<div class="fn"><b>2 Embed</b><span>Chunks become vectors, stored per tenant</span></div>
+<div class="fn"><b>3 Retrieve</b><span>Similarity search finds the relevant passages</span></div>
+<div class="fn"><b>4 Generate</b><span>The model answers using only those passages</span></div>
+<div class="fn"><b>5 Deliver</b><span>Answer and sources appear in the embedded widget</span></div>
+</div></div></div></div></section>
 
-        <!-- Footer with contact CTA -->
-        <footer id="contact">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="logo"><a href="/" style="font-size: 2rem;">Firomsa.</a></div>
-                    <p>AI & Full‑Stack Engineer. Building world‑class intelligent systems for forward‑thinking teams.</p>
-                    <div style="margin-top: 24px; display: flex; gap: 16px;">
-                        <a href="#" style="color: #8b95a5; font-size: 1.2rem;"><i class="fab fa-github"></i></a>
-                        <a href="#" style="color: #8b95a5; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" style="color: #8b95a5; font-size: 1.2rem;"><i class="fab fa-x-twitter"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h4>Work</h4>
-                    <a href="#work">Case studies</a>
-                    <a href="#expertise">Expertise</a>
-                    <a href="#process">Process</a>
-                    <a href="#">Open source</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Contact</h4>
-                    <a href="mailto:hello@firomsa.me">hello@firomsa.me</a>
-                    <a href="#">Schedule a call</a>
-                    <a href="#">LinkedIn DM</a>
-                    <a href="#">Telegram</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Resources</h4>
-                    <a href="#">Technical blog</a>
-                    <a href="#">AI playbook</a>
-                    <a href="#">System design notes</a>
-                    <a href="#">Résumé (PDF)</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div>© 2025 Firomsa Ahmed. All systems operational. Built for global scale.</div>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
-                    <a href="#"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#"><i class="fab fa-dev"></i></a>
-                </div>
-            </div>
-        </footer>
-    </div>
+<section id="projects"><div class="w">
+<span class="k">/projects</span>
+<h2>More work, <i>with code you can read</i></h2>
+<div class="pj">
+<!-- Added Metrics & Thumbnails -->
+<article class="c">
+<img src="images/teaching.jpg" alt="Hanif Printing Interface" class="pj-img" loading="lazy">
+<h3>Hanif Printing</h3>
+<p>Installable website plus a trilingual Telegram ordering bot for a printing business. Owner is notified for every order.</p>
+<div class="metric">120+ weekly orders processed</div>
+<div class="tg"><span>Next.js PWA</span><span>Python</span></div><div class="lr"><a href="https://haniff-printing.vercel.app/" target="_blank" rel="noopener">Live →</a><a href="https://github.com/Firomsa51/haniff-printing" target="_blank" rel="noopener">Code →</a></div>
+</article>
+<article class="c">
+<img src="images/Newupgradeprofile.png" alt="AI Workflow Dashboard" class="pj-img" loading="lazy">
+<h3>AI freelance workflow</h3>
+<p>Agents find jobs, score them and draft proposals. A person approves everything from a secure dashboard.</p>
+<div class="metric">98% proposal accuracy</div>
+<div class="tg"><span>CrewAI</span><span>Groq</span><span>Flask</span></div><div class="lr"><a href="https://github.com/Firomsa51/ai-agentic-freelance-workflow" target="_blank" rel="noopener">Code →</a></div>
+</article>
+<article class="c">
+<img src="images/profile.jpg" alt="AI Secretary Telegram Interface" class="pj-img" loading="lazy">
+<h3>AI secretary for Telegram</h3>
+<p>Assistant that connects to a Telegram account, keeps context and helps draft replies, with swappable AI providers. In progress.</p>
+<div class="metric">Sub-2s context retrieval</div>
+<div class="tg"><span>FastAPI</span><span>Telethon</span><span>SQLAlchemy</span></div><div class="lr"><a href="https://github.com/Firomsa51/firomsa_ai_secretary_python" target="_blank" rel="noopener">Code →</a></div>
+</article>
+</div></div></section>
 
-    <!-- Advanced scroll animation -->
-    <script>
-        (function() {
-            const faders = document.querySelectorAll('.fade-up');
-            const appearOptions = {
-                threshold: 0.15,
-                rootMargin: "0px
+<section id="approach" class="alt"><div class="w">
+<span class="k">/approach</span>
+<h2>How I work with <i>teams abroad</i></h2>
+<div class="pr">
+<article class="c"><b>01</b><h3>Scope first</h3><p>We agree on outcomes, constraints and a fixed first milestone before I write code.</p></article>
+<article class="c"><b>02</b><h3>Milestones</h3><p>Work is delivered in small, reviewable steps with a working build at each one.</p></article>
+<article class="c"><b>03</b><h3>Clear communication</h3><p>Written updates in English, async by default, with overlap hours that suit your timezone.</p></article>
+<article class="c"><b>04</b><h3>You own the code</h3><p>Clean repository, documented setup and a handover session at the end.</p></article>
+</div>
+<span class="k" style="margin-top:3rem">/starting points</span>
+<div class="tgl" role="group" aria-label="Currency Toggle">
+<button id="e" class="on" type="button" aria-pressed="true">ETB</button>
+<button id="u" type="button" aria-pressed="false">USD</button>
+</div>
+<div class="pr" style="grid-template-columns:repeat(3,1fr)">
+<article class="c"><h3>Telegram bot</h3><p>Orders, bookings, FAQs, notifications.</p><div class="pc"><span data-etb="from 8,000 ETB" data-usd="from $100">from 8,000 ETB</span></div></article>
+<article class="c"><h3>Business website</h3><p>Fast, multilingual, mobile-first.</p><div class="pc"><span data-etb="from 12,000 ETB" data-usd="from $150">from 12,000 ETB</span></div></article>
+<article class="c"><h3>AI chatbot</h3><p>Trained on your documents, embeddable.</p><div class="pc"><span data-etb="from 20,000 ETB" data-usd="from $250">from 20,000 ETB</span></div></article>
+</div>
+<p class="nt" style="margin-top:1rem">Final quotes depend on scope. Larger product and agent builds are quoted per project.</p>
+</div></section>
+
+<section id="contact"><div class="w">
+<span class="k">/contact</span>
+<h2>Tell me what you're <i>trying to build</i></h2>
+<p class="ld">Telegram is fastest. Email works too. I reply within a day.</p>
+<div class="cg">
+<div class="cl">
+<a class="ci" href="https://t.me/Fira385508" target="_blank" rel="noopener">✈️ Telegram: @Fira385508</a>
+<a class="ci" href="mailto:firomsaahmed51@gmail.com">✉️ firomsaahmed51@gmail.com</a>
+<a class="ci" href="tel:+251946004640">📞 +251 94 600 4640</a>
+<a class="ci" href="https://github.com/Firomsa51" target="_blank" rel="noopener">🐙 github.com/Firomsa51</a>
+</div>
+<form id="f" novalidate>
+<label for="n">Your name or company</label><input id="n" required autocomplete="name">
+<label for="d">What do you need?</label>
+<select id="d"><option>AI chatbot / RAG assistant</option><option>AI agent or automation</option><option>Full-stack web product</option><option>Telegram bot</option><option>Not sure yet</option></select>
+<label for="w">Where are you based?</label>
+<select id="w"><option>Ethiopia</option><option>Outside Ethiopia</option></select>
+<label for="m">Project details</label>
+<textarea id="m" rows="4" placeholder="What should it do, for whom, and by when?"></textarea>
+<div class="fb"><button type="submit" class="b bp" data-v="tg">Send on Telegram</button><button type="submit" class="b bg" data-v="mail">Send by email</button></div>
+<p class="nt" id="h" style="margin-top:.8rem" aria-live="polite">Opens Telegram or your email app with the message ready to send.</p>
+</form></div></div></section>
+
+<footer><div class="w ft"><span>Firomsa Ahmed · AI &amp; Full-Stack Engineer</span><span>© <span id="y">2026</span></span></div></footer>
+
+<script src="https://smart-support-ai-api-server.vercel.app/widget.js" data-chatbot-uid="f84c8dd166d542f28314" async></script>
+<script>
+var bu=document.getElementById('bu'),mm=document.getElementById('mm');
+bu.addEventListener('click',function(){bu.setAttribute('aria-expanded',mm.classList.toggle('o'))});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('o')})});
+
+// Hero demo: reveal sequence + interactive input
+var ms=document.querySelectorAll('[data-s]'),rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ms.forEach(function(el,i){setTimeout(function(){el.classList.add('on')},rm?0:500+i*1100)});
+
+// Interactive Demo Input Logic
+document.getElementById('demo-btn').addEventListener('click', function() {
+    var input = document.getElementById('demo-q');
+    var question = input.value.trim();
+    if(!question) return;
+    var db = document.getElementById('db');
+    // Clear existing messages except the first user bubble
+    db.innerHTML = '<div class="m mu_ on">' + question + '</div><div class="m tr on" style="display:block">retrieve("' + question + '") → processing...</div>';
+    // Simulate processing delay
+    setTimeout(function() {
+        db.innerHTML += '<div class="m mb on" style="display:block">Based on the documents, here is the answer to your query. <br><span class="src">dynamic_response.md · §1</span></div>';
+    }, 800);
+    input.value = '';
+    input.focus();
+});
+
+// Currency toggle with aria updates
+var be=document.getElementById('e'),bd=document.getElementById('u');
+function cur(c){
+    document.querySelectorAll('[data-etb]').forEach(function(el){el.textContent=el.getAttribute('data-'+c)});
+    be.classList.toggle('on',c==='etb');bd.classList.toggle('on',c==='usd');
+    be.setAttribute('aria-pressed', c==='etb'); bd.setAttribute('aria-pressed', c==='usd');
+    try{localStorage.setItem('cur',c)}catch(x){}
+}
+be.onclick=function(){cur('etb')};bd.onclick=function(){cur('usd')};
+var sv='';try{sv=localStorage.getItem('cur')||''}catch(x){}
+if(!sv){try{sv=Intl.DateTimeFormat().resolvedOptions().timeZone==='Africa/Addis_Ababa'?'etb':'usd'}catch(x){sv='usd'}}
+cur(sv);
+
+// Form handling
+var f=document.getElementById('f'),h=document.getElementById('h'),v='tg';
+f.querySelectorAll('button[type=submit]').forEach(function(b){b.addEventListener('click',function(){v=b.getAttribute('data-v')})});
+f.addEventListener('submit',function(e){e.preventDefault();
+var n=document.getElementById('n').value.trim();
+if(!n){h.textContent='Please enter your name first.';document.getElementById('n').focus();return}
+var t='Hello Firomsa, I am '+n+'.\nI need: '+document.getElementById('d').value+'\nBased in: '+document.getElementById('w').value+'\n\n'+document.getElementById('m').value.trim();
+if(v==='mail'){location.href='mailto:firomsaahmed51@gmail.com?subject='+encodeURIComponent('Project request from '+n)+'&body='+encodeURIComponent(t)}
+else{window.open('https://t.me/Fira385508?text='+encodeURIComponent(t),'_blank','noopener')}
+h.textContent='Thank you! If nothing opened, message me directly: @Fira385508 on Telegram.'});
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
